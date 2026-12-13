@@ -23,60 +23,60 @@ website:
         file: index.qmd
       - text: "My Resume"
         file: resume.qmd
-      - text: "Data Cleansing"
-        file: cleansing.qmd
-      - text: "Data Exploration"
-        file: exploration.qmd
-      - text: "Story Telling"
+      - text: "Graphing Names"
+        file: graphing.qmd
+      - text: "Data Wrangling"
+        file: data_wrangling.qmd
+      - text: "Relational Data And Groups"
         file: story_telling.qmd
       - text: "Machine Learning"
         file: ml.qmd
       - text: "Full Stack"
         file: full_stack.qmd
-      - text: "Competitions"
+      - text: "ML Prep And Regex"
         file: competition.qmd
 
   sidebar:
-    - title: "Data Cleansing"
+    - title: "Relational Data And Groups"
       style: "docked"
       background: light
       contents:
-        - text: "Data Cleansing"
-          file: cleansing.qmd
-        - text: "---"
-        - text: "Unit 3 Task 2"
-          file: Cleansing_Projects/unit3_task2_template.qmd
-        - text: "---"
-        - text: "Unit 3 Task 3"
-          file: Cleansing_Projects/unit3_task3_template.qmd
-        - text: "---"
-
-    - title: "Data Exploration"
-      style: "docked"
-      background: light
-      contents:
-        - text: "Data Exploration"
-          file: exploration.qmd
-        - text: "---"
-        - text: "Project 1"
-          file: Cleansing_Exploration/project1.qmd
-        - text: "---"
-
-    - title: "Story Telling"
-      style: "docked"
-      background: light
-      contents:
-        - text: "Story Telling"
+        - text: "Relational Data And Groups"
           file: story_telling.qmd
         - text: "---"
+        - text: "Unit 3 Task 2"
+          file: "[3]Relational_Data_And_Groups/unit3_task2_template.qmd"
+        - text: "---"
+        - text: "Unit 3 Task 3"
+          file: "[3]Relational_Data_And_Groups/unit3_task3_template.qmd"
+        - text: "---"
+
+    - title: "Data Wrangling"
+      style: "docked"
+      background: light
+      contents:
+        - text: "Data Wrangling"
+          file: data_wrangling.qmd
+        - text: "---"
+        - text: "Project 1"
+          file: "[2]Data_Wrangling/project1.qmd"
+        - text: "---"
+
+    - title: "Graphing Names"
+      style: "docked"
+      background: light
+      contents:
+        - text: "Graphing Names"
+          file: graphing.qmd
+        - text: "---"
         - text: "Unit 1 Task 1"
-          file: Story_Telling/unit1_task1_template.qmd
+          file: "[1]Graphing_Names/unit1_task1_template.qmd"
         - text: "---"
         - text: "Unit 1 Task 2"
-          file: Story_Telling/unit1_task2_template.qmd
+          file: "[1]Graphing_Names/unit1_task2_template.qmd"
         - text: "---"
         - text: "Unit 1 Task 3"
-          file: Story_Telling/unit1_task3_template.qmd
+          file: "[1]Graphing_Names/unit1_task3_template.qmd"
         - text: "---"
 
     - title: "Machine Learning"
@@ -87,10 +87,10 @@ website:
           file: ml.qmd
         - text: "---"
         - text: "Unit 4 Task 1"
-          file: Machine_Learning/unit4_task1_template.qmd
+          file: "[4]Machine_Learning/unit4_task1_template.qmd"
         - text: "---"
         - text: "Unit 4 Task 2"
-          file: Machine_Learning/unit4_task2_template.qmd
+          file: "[4]Machine_Learning/unit4_task2_template.qmd"
         - text: "---"
 
     - title: "Full Stack"
@@ -104,15 +104,15 @@ website:
           file: Full_Stack/project1.qmd
         - text: "---"
 
-    - title: "Competition"
+    - title: "ML Prep And Regex"
       style: "docked"
       background: light
       contents:
-        - text: "Competition"
+        - text: "ML Prep And Regex"
           file: competition.qmd
         - text: "---"
         - text: "Project 1"
-          file: Competition/project1.qmd
+          file: "[5]ML_Prep_And_Regex/project1.qmd"
         - text: "---"
 
 format:
