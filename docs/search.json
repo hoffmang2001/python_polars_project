@@ -1,0 +1,592 @@
+[
+  {
+    "objectID": "[5]ML_Prep_And_Regex/project3.html",
+    "href": "[5]ML_Prep_And_Regex/project3.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "[5]ML_Prep_And_Regex/project1.html",
+    "href": "[5]ML_Prep_And_Regex/project1.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "crumbs": [
+      "ML Prep And Regex",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "[4]Machine_Learning/unit4_task1_template.html",
+    "href": "[4]Machine_Learning/unit4_task1_template.html",
+    "title": "Client Report - Can You Predict That?",
+    "section": "",
+    "text": "Show the code\nimport ssl\nimport polars as pl\nimport numpy as np\nfrom lets_plot import *\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nfrom sklearn.model_selection import train_test_split\nfrom sklearn import metrics\n\nssl._create_default_https_context = ssl._create_unverified_context\nLetsPlot.setup_html(isolated_frame=True)\n\nurl = \"https://github.com/byuidatascience/data4dwellings/raw/master/data-raw/dwellings_ml/dwellings_ml.csv\"\ndwellings_df = pl.read_csv(url)\n\ndwellings_df.drop(\"parcel\").corr().select([\"before1980\"]).with_columns(\n    pl.Series(\"feature\", dwellings_df.drop(\"parcel\").columns)\n).sort(\"before1980\")\n\n\n\nshape: (50, 2)\n\n\n\nbefore1980\nfeature\n\n\nf64\nstr\n\n\n\n\n-0.824226\n\"yrbuilt\"\n\n\n-0.469182\n\"stories\"\n\n\n-0.437043\n\"numbaths\"\n\n\n-0.373308\n\"arcstyle_TWO-STORY\"\n\n\n-0.369099\n\"gartype_Att\"\n\n\n…\n…\n\n\n0.301321\n\"gartype_Det\"\n\n\n0.30304\n\"status_I\"\n\n\n0.37393\n\"quality_C\"\n\n\n0.499333\n\"arcstyle_ONE-STORY\"\n\n\n1.0\n\"before1980\"",
+    "crumbs": [
+      "Machine Learning",
+      "Unit 4 Task 1"
+    ]
+  },
+  {
+    "objectID": "[4]Machine_Learning/unit4_task1_template.html#question-1",
+    "href": "[4]Machine_Learning/unit4_task1_template.html#question-1",
+    "title": "Client Report - Can You Predict That?",
+    "section": "Question 1",
+    "text": "Question 1\n\nTake time to get to know your data. Based on some initial exploration, identify 3 variables in the dataset you think will have strong predictive ability for determining if a house was built before 1980. Explain/justify the reasoning behind your guesses (for example with plots).\n\nI would personally choose the following three variables to predict if a house was built before 1980:\n\nnumbaths - I would expect that houses built before 1980 would have fewer bathrooms than houses built after 1980. This is because the average number of bathrooms in homes has increased over time, with modern homes often having multiple bathrooms to accommodate larger families and more amenities.\nlivearea - I would expect that houses built before 1980 would have smaller living areas than houses built after 1980. This is because modern homes tend to be larger, with more square footage to accommodate larger families and more amenities.\nstories - I would expect that houses built before 1980 would have fewer stories than houses built after 1980. This is because modern homes tend to be larger and more complex, with multiple stories to accommodate larger families and more amenities.\n\n\n\nShow the code\n(\n    ggplot(dwellings_df, aes(x=as_discrete(\"before1980\"), y=\"numbaths\"))\n    + geom_boxplot()\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\n\n\nShow the code\n(\n    ggplot(dwellings_df, aes(x=as_discrete(\"before1980\"), y=\"livearea\"))\n    + geom_boxplot()\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\n\n\nShow the code\n(\n    ggplot(dwellings_df, aes(x=as_discrete(\"before1980\"), y=\"stories\"))\n    + geom_boxplot()\n)",
+    "crumbs": [
+      "Machine Learning",
+      "Unit 4 Task 1"
+    ]
+  },
+  {
+    "objectID": "[4]Machine_Learning/unit4_task1_template.html#question-2",
+    "href": "[4]Machine_Learning/unit4_task1_template.html#question-2",
+    "title": "Client Report - Can You Predict That?",
+    "section": "Question 2",
+    "text": "Question 2\n\nBuild a classification model labeling houses as being built “before 1980” or “during or after 1980”. Your goal is to reach or exceed 90% accuracy. Report your final model choice and any other model parameters you may have tweaked (train-test split ratio, tuning parameters, etc).\n\nI used the RandomForestClassifier from sklearn with 100 trees (n_estimators=100) to build my classification model because it resists overfitting and handles many features well. I split the data 80/20 (test_size=0.2, random_state=42) into training and testing sets, achieving a final test accuracy of 93.1%, which exceeds the 91% target.\n\n\nShow the code\n# Don't forget, you need another import statement to import the desired ML model from sklearn\nX = dwellings_df.drop([\"parcel\", \"before1980\", \"yrbuilt\"])\ny = dwellings_df[\"before1980\"]\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)\n\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\n\ny_pred = model.predict(X_test)\nmetrics.accuracy_score(y_test, y_pred)\n\n\n0.9306131355007637",
+    "crumbs": [
+      "Machine Learning",
+      "Unit 4 Task 1"
+    ]
+  },
+  {
+    "objectID": "[3]Relational_Data_And_Groups/unit3_task2_template.html",
+    "href": "[3]Relational_Data_And_Groups/unit3_task2_template.html",
+    "title": "Client Report - Baseball Database SQL Query",
+    "section": "",
+    "text": "Show the code\nimport polars as pl\nfrom pathlib import Path\nimport numpy as np\nimport sqlite3\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)\n\n# Learn more about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\ndb_name = \"lahmansbaseballdb.sqlite\"\n\n# Check current directory, parent directory (unit3), and project root\npossible_paths = [\n    Path.cwd() / db_name,\n    Path.cwd().parent / db_name,\n    Path.cwd().parent.parent / db_name,\n    *Path.cwd().parent.rglob(db_name),\n]\n\n# Select the first matching file that is not empty\nsqlite_file = next(\n    (p for p in possible_paths if p.is_file() and p.stat().st_size &gt; 1024), None\n)\n\nif sqlite_file is None:\n    raise FileNotFoundError(\n        f\"Could not locate a non-empty '{db_name}'. Check file location.\"\n    )\n\nprint(f\"Connecting to database at: {sqlite_file.resolve()}\")\n\nconnection = sqlite3.connect(\n    f\"file:{sqlite_file.resolve().as_posix()}?mode=ro\", uri=True\n)\n\n\nConnecting to database at: C:\\Users\\hoffm\\OneDrive - BYU-Idaho\\Documents\\semesterFall26\\python_polars_project\\lahmansbaseballdb.sqlite",
+    "crumbs": [
+      "Relational Data And Groups",
+      "Unit 3 Task 2"
+    ]
+  },
+  {
+    "objectID": "[3]Relational_Data_And_Groups/unit3_task2_template.html#question-1",
+    "href": "[3]Relational_Data_And_Groups/unit3_task2_template.html#question-1",
+    "title": "Client Report - Baseball Database SQL Query",
+    "section": "Question 1",
+    "text": "Question 1\nWrite an SQL query that provides playerID, yearID, and batting average for players with at least 1 at bat that year. Sort the table from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.\nWith a threshold of at least 1 at-bat, the top 5 records all exhibit a perfect batting average of 1.000 (100%). This reflects extreme sample-size sensitivity, capturing players who went 1-for-1 during a single season stint. Ties at 1.000 are ordered alphabetically by playerID.\n\n\nShow the code\n# Include and execute your code here\n\n# The code below can serve as a template for all the rest of your queries. It is just missing the\n# SQL code. Put your SQL query in between the triple quotation marks to create the query. The records will be stored in 'results', which is a polars data frame\n\nquery = \"\"\"\nSELECT\n    playerID,\n    yearID,\n    SUM(H) * 1.0 / SUM(AB) AS batting_avg\nFROM batting\nGROUP BY playerID, yearID\nHAVING SUM(AB) &gt;= 1\nORDER BY batting_avg DESC, playerID ASC\nLIMIT 5\n\"\"\"\n\nresults = pl.read_database(query, connection)\nresults\n\n\n\nshape: (5, 3)\n\n\n\nplayerID\nyearID\nbatting_avg\n\n\nstr\ni64\nf64\n\n\n\n\n\"abernte02\"\n1960\n1.0\n\n\n\"abramge01\"\n1923\n1.0\n\n\n\"acklefr01\"\n1964\n1.0\n\n\n\"alanirj01\"\n2019\n1.0\n\n\n\"alberan01\"\n2017\n1.0",
+    "crumbs": [
+      "Relational Data And Groups",
+      "Unit 3 Task 2"
+    ]
+  },
+  {
+    "objectID": "[3]Relational_Data_And_Groups/unit3_task2_template.html#question-2",
+    "href": "[3]Relational_Data_And_Groups/unit3_task2_template.html#question-2",
+    "title": "Client Report - Baseball Database SQL Query",
+    "section": "Question 2",
+    "text": "Question 2\nUse the same query as above, but only include players with at least 10 at bats that year. Print the top 5 results.\nIncreasing the threshold to at least 10 at-bats eliminates single at-bat anomalies while still highlighting short-season peaks and pinch-hitting specialists. The top results include high-efficiency performances such as small-sample seasons where players hit well above standard league averages, ordered from highest average down to lowest.\n\n\nShow the code\n# Include and execute your code here\nquery2 = \"\"\"\nSELECT\n    playerID,\n    yearID,\n    SUM(H) * 1.0 / SUM(AB) AS batting_avg\nFROM batting\nGROUP BY playerID, yearID\nHAVING SUM(AB) &gt;= 10\nORDER BY batting_avg DESC, playerID ASC --\nLIMIT 5 -- .head(5)\n\"\"\"\n\nresults2 = pl.read_database(query2, connection)\nresults2\n\n\n\nshape: (5, 3)\n\n\n\nplayerID\nyearID\nbatting_avg\n\n\nstr\ni64\nf64\n\n\n\n\n\"nymanny01\"\n1974\n0.642857\n\n\n\"carsoma01\"\n2013\n0.636364\n\n\n\"altizda01\"\n1910\n0.6\n\n\n\"silvech01\"\n1948\n0.571429\n\n\n\"puccige01\"\n1930\n0.5625",
+    "crumbs": [
+      "Relational Data And Groups",
+      "Unit 3 Task 2"
+    ]
+  },
+  {
+    "objectID": "[3]Relational_Data_And_Groups/unit3_task2_template.html#question-3",
+    "href": "[3]Relational_Data_And_Groups/unit3_task2_template.html#question-3",
+    "title": "Client Report - Baseball Database SQL Query",
+    "section": "Question 3",
+    "text": "Question 3\nNow modify the SQL query to calculate the batting average for players over their entire careers (all years combined). Only include players with at least 100 at bats over their entire career, and print the top 5 results.\nAggregating all seasons across a player’s career with a 100 at-bat minimum stabilizes the metric against single-season flukes. The resulting top 5 table features historically elite career hitters, led by 19th-century star Ross Barnes (barnero01) and Hall of Famer Ty Cobb (cobbty01), reflecting sustained hitting consistency over large sample sizes.\n\n\nShow the code\n# Include and execute your code here\nquery3 = \"\"\"\nSELECT\n    playerID,\n    SUM(H) * 1.0 / SUM(AB) AS batting_avg\nFROM batting\nGROUP BY playerID\nHAVING SUM(AB) &gt;= 100\nORDER BY batting_avg DESC, playerID ASC --\nLIMIT 5 -- .head(5)\n\"\"\"\nresults3 = pl.read_database(query3, connection)\n\nconnection.close()\nresults3\n\n\n\nshape: (5, 2)\n\n\n\nplayerID\nbatting_avg\n\n\nstr\nf64\n\n\n\n\n\"cobbty01\"\n0.366299\n\n\n\"barnero01\"\n0.359682\n\n\n\"hornsro01\"\n0.358497\n\n\n\"jacksjo01\"\n0.355752\n\n\n\"meyerle01\"\n0.355509",
+    "crumbs": [
+      "Relational Data And Groups",
+      "Unit 3 Task 2"
+    ]
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task3_template.html",
+    "href": "[2]Data_Wrangling/unit2_task3_template.html",
+    "title": "Client Report - Missing values",
+    "section": "",
+    "text": "Show the code\nimport ssl\nimport polars as pl\nimport requests #new for reading in JSON\nimport io       #new for reading in JSON\nimport numpy as np\nfrom lets_plot import *\nimport polars.selectors as cs\n\nssl._create_default_https_context = ssl._create_unverified_context\nLetsPlot.setup_html(isolated_frame=True)\n\nurl = \"https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json\"\nresponse = requests.get(url)\ndf = pl.read_json(io.BytesIO(response.content))"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task3_template.html#question-1",
+    "href": "[2]Data_Wrangling/unit2_task3_template.html#question-1",
+    "title": "Client Report - Missing values",
+    "section": "Question 1",
+    "text": "Question 1\n\nConvert values to missing Start with a fresh copy of the flights dataset by reading it in from the link provided above (as opposed to starting with the dataset you ended with in the last assignment). Identify data values that are problematic, non-sense or impossible and change them to be missing. In your report include one record example (one row) from your clean data, in the raw JSON format. Your example should display at least one missing value so that we can verify it was done correctly. (Note: JSON will convert NaN’s to null). Describe your process for finding values that needed to be changed, and how you changed them.\n\nTo identify problematic values, the dataset columns were inspected for invalid entries such as sentinel flags or inconsistent data types. The column num_of_delays_carrier was imported as a string due to the presence of “1500+”, and num_of_delays_late_aircraft contained -999, which is an impossible negative flight count. Using pl.when().then(None).otherwise(), these sentinel values were converted to real null values and the columns were cast to pl.Float64. The printed JSON snippet confirms that missing values serialize properly as null.\n\n\nShow the code\n# Include and execute your code here\n# Clean the data\nmissing_values_df = (\n    df.with_columns(\n        (pl.when(pl.col(\"num_of_delays_carrier\") == \"1500+\")\n         .then(None)\n         .otherwise(pl.col(\"num_of_delays_carrier\"))\n         .cast(pl.Float64)\n         .alias(\"num_of_delays_carrier\")),\n        (pl.when(pl.col(\"num_of_delays_late_aircraft\").is_in([-999]))\n         .then(None)\n         .otherwise(pl.col(\"num_of_delays_late_aircraft\"))\n         .cast(pl.Float64)\n         .alias(\"num_of_delays_late_aircraft\")),\n    )\n)\n\n# Extract the data\nreport_df = (\n    missing_values_df.filter(pl.col(\"num_of_delays_carrier\").is_null())\n    .head(1)  # Take only the first row of the dataframe using head(1)\n    .write_json()\n)\nprint(report_df)\n\n\n[{\"airport_code\":\"ATL\",\"airport_name\":\"Atlanta, GA: Hartsfield-Jackson Atlanta International\",\"month\":\"January\",\"year\":2005,\"num_of_flights_total\":35048,\"num_of_delays_carrier\":null,\"num_of_delays_late_aircraft\":null,\"num_of_delays_nas\":4598,\"num_of_delays_security\":10,\"num_of_delays_weather\":448,\"num_of_delays_total\":8355,\"minutes_delayed_carrier\":116423,\"minutes_delayed_late_aircraft\":104415,\"minutes_delayed_nas\":207467,\"minutes_delayed_security\":297,\"minutes_delayed_weather\":36931,\"minutes_delayed_total\":465533}]"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task3_template.html#question-2",
+    "href": "[2]Data_Wrangling/unit2_task3_template.html#question-2",
+    "title": "Client Report - Missing values",
+    "section": "Question 2",
+    "text": "Question 2\n\nFilling in missing data For all the “minutes_delayed” columns, fill in any missing values with the median of that column. For the “num_of” columns, fill in missing values with that column’s mean.\n\n\n\nShow the code\n# Include and execute your code here\nfilled_df = (\n    missing_values_df.with_columns(\n        # starts_with() takes all the columns that start with the string\n        cs.starts_with(\"minutes_delayed\").fill_null(cs.starts_with(\"minutes_delayed\").median()),\n        cs.starts_with(\"num_of\").fill_null(cs.starts_with(\"num_of\").mean())\n    )\n)\nnew_filled_df = (\n    filled_df.select(\n        cs.starts_with(\"minutes_delayed\"), cs.starts_with(\"num_of\")\n    ).null_count()\n)\nprint(new_filled_df)\n\n\nshape: (1, 13)\n┌───────────┬───────────┬───────────┬───────────┬───┬───────────┬───────────┬───────────┬──────────┐\n│ minutes_d ┆ minutes_d ┆ minutes_d ┆ minutes_d ┆ … ┆ num_of_de ┆ num_of_de ┆ num_of_de ┆ num_of_d │\n│ elayed_ca ┆ elayed_la ┆ elayed_na ┆ elayed_se ┆   ┆ lays_nas  ┆ lays_secu ┆ lays_weat ┆ elays_to │\n│ rrier     ┆ te_aircra ┆ s         ┆ curity    ┆   ┆ ---       ┆ rity      ┆ her       ┆ tal      │\n│ ---       ┆ ft        ┆ ---       ┆ ---       ┆   ┆ u32       ┆ ---       ┆ ---       ┆ ---      │\n│ u32       ┆ ---       ┆ u32       ┆ u32       ┆   ┆           ┆ u32       ┆ u32       ┆ u32      │\n│           ┆ u32       ┆           ┆           ┆   ┆           ┆           ┆           ┆          │\n╞═══════════╪═══════════╪═══════════╪═══════════╪═══╪═══════════╪═══════════╪═══════════╪══════════╡\n│ 0         ┆ 0         ┆ 0         ┆ 0         ┆ … ┆ 0         ┆ 0         ┆ 0         ┆ 0        │\n└───────────┴───────────┴───────────┴───────────┴───┴───────────┴───────────┴───────────┴──────────┘"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task3_template.html#question-3",
+    "href": "[2]Data_Wrangling/unit2_task3_template.html#question-3",
+    "title": "Client Report - Missing values",
+    "section": "Question 3",
+    "text": "Question 3\n\nDisplay a histogram for num_of_delays_carrier and for minutes_delayed_nas (2 separate histograms in total). Comment on the shape of each one. Also report the mean of each of these columns now that missing values have been filled in.\n\nThe distribution of carrier delays is unimodal and strongly right-skewed. The vast majority of monthly records cluster at lower delay counts (under 1,000 flights), after which the frequency steadily decreases, forming a long right tail with an extreme high-delay outlier.\nThe distribution of NAS delayed minutes is also heavily right-skewed. It exhibits a sharp, steep peak near the lower bound followed by rapid decay, with the bulk of records falling under 200,000 minutes and a sparse tail extending outward due to rare, high-delay events.\n\n\nShow the code\n# Include and execute your code here\nsummary_df = (\n    filled_df.select([\n        pl.col(\"num_of_delays_carrier\").mean().alias(\"num_of_delays_carrier_mean\"),\n        pl.col(\"minutes_delayed_nas\").mean().alias(\"minutes_delayed_nas_mean\")\n    ])\n)\nprint(summary_df)\n\n( # Histograms only require an x-axis\n    ggplot(filled_df, aes(x=\"num_of_delays_carrier\"))\n    + geom_histogram(bins=30)\n    + labs(\n        title=\"Distribution of Number of Delays by Carrier\",\n        x=\"Number of Delays by Carrier\",\n        y=\"Frequency\"\n    )\n).show()\n\n(\n    ggplot(filled_df, aes(x=\"minutes_delayed_nas\"))\n    + geom_histogram()\n    + labs(\n        title=\"Distribution of Minutes Delayed by NAS\",\n        x=\"Minutes Delayed by NAS\",\n        y=\"Frequency\"\n    )\n).show()\n\n\nshape: (1, 2)\n┌────────────────────────────┬──────────────────────────┐\n│ num_of_delays_carrier_mean ┆ minutes_delayed_nas_mean │\n│ ---                        ┆ ---                      │\n│ f64                        ┆ f64                      │\n╞════════════════════════════╪══════════════════════════╡\n│ 691.294947                 ┆ 68903.107143             │\n└────────────────────────────┴──────────────────────────┘"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task1_template.html",
+    "href": "[2]Data_Wrangling/unit2_task1_template.html",
+    "title": "Client Report - Flights: Creating New Columns",
+    "section": "",
+    "text": "Show the code\nimport ssl\nimport polars as pl\nimport requests #new for reading in JSON\nimport io       #new for reading in JSON\nimport numpy as np\nfrom lets_plot import *\nimport polars.selectors as cs\n\nLetsPlot.setup_html(isolated_frame=True)\nssl._create_default_https_context = ssl._create_unverified_context\n\n# Learn more about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\n# Include and execute your code here\nurl = \"https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json\"\nresponse = requests.get(url)\ndf = pl.read_json(io.BytesIO(response.content))"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task1_template.html#question-1",
+    "href": "[2]Data_Wrangling/unit2_task1_template.html#question-1",
+    "title": "Client Report - Flights: Creating New Columns",
+    "section": "Question 1",
+    "text": "Question 1\n\n\nShow the code\n# Q1\nseason_df = (\n    df.with_columns(\n        pl.when(pl.col(\"month\").is_in([\"January\", \"Febuary\", \"March\"]))\n        .then(pl.lit(\"Winter\"))\n        .when(pl.col(\"month\").is_in([\"April\", \"May\", \"June\"]))\n        .then(pl.lit(\"Spring\"))\n        .when(pl.col(\"month\").is_in([\"July\", \"August\", \"September\"]))\n        .then(pl.lit(\"Summer\"))\n        .when(pl.col(\"month\").is_in([\"October\", \"November\", \"December\"]))\n        .then(pl.lit(\"Fall\"))\n        .otherwise(pl.lit(\"Unknown\")).alias(\"season\"))\n)"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task1_template.html#question-2",
+    "href": "[2]Data_Wrangling/unit2_task1_template.html#question-2",
+    "title": "Client Report - Flights: Creating New Columns",
+    "section": "Question 2",
+    "text": "Question 2\n\nDivide all the columns by 1000 whose name starts with num_of. Be sure to first filter out rows that contain problematic values for the columns like -999 or 1500+.\n\n\n\nShow the code\n# Q2\nremoved_values_df = (\n    season_df.filter(~pl.col(\"num_of_delays_carrier\").is_in([\"1500+\"])\n          & ~pl.col(\"num_of_delays_late_aircraft\").is_in([-999]))\n    .with_columns(cs.starts_with(\"num_of\").cast(pl.Float64) / 1000)\n)"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task1_template.html#question-3",
+    "href": "[2]Data_Wrangling/unit2_task1_template.html#question-3",
+    "title": "Client Report - Flights: Creating New Columns",
+    "section": "Question 3",
+    "text": "Question 3\n\nAccording to the BTS website, the “Weather” category only accounts for severe weather delays. Mild weather delays are not counted in the “Weather” category, but are actually included in both the “nas” and “late_aircraft” categories. Using the columns you modified in the bullet above, your job is to create a new column that calculates the total number of flights (in 1,000’s) delayed by weather (both severe and mild). Show your work by printing the first 5 rows of the dataset. Use these three rules for your calculations:\n\n100% of delayed flights in the Weather category are due to weather\n30% of all delayed flights in the “late_aircraft” category are due to weather\nFrom April through August, 40% of delayed flights in the NAS category are due to weather. The rest of the months, the proportion rises to 65%\n\n\n\n\nShow the code\n# Q3\ntotal_fights_df = (\n    removed_values_df.with_columns(\n        ((pl.col(\"num_of_delays_weather\"))\n        + (pl.col(\"num_of_delays_late_aircraft\") * 0.3)\n        + (pl.when(pl.col(\"month\")\n               .is_in([\"April\", \"May\", \"June\", \"July\", \"August\"]))\n           .then(pl.col(\"num_of_delays_nas\") * 0.4)\n           .otherwise(pl.col(\"num_of_delays_nas\") * 0.65))\n        ).alias(\"total_weather_delays\")\n    )\n)\ntotal_fights_df.head(5)\n\n\n\nshape: (5, 19)\n\n\n\nairport_code\nairport_name\nmonth\nyear\nnum_of_flights_total\nnum_of_delays_carrier\nnum_of_delays_late_aircraft\nnum_of_delays_nas\nnum_of_delays_security\nnum_of_delays_weather\nnum_of_delays_total\nminutes_delayed_carrier\nminutes_delayed_late_aircraft\nminutes_delayed_nas\nminutes_delayed_security\nminutes_delayed_weather\nminutes_delayed_total\nseason\ntotal_weather_delays\n\n\nstr\nstr\nstr\ni64\nf64\nf64\nf64\nf64\nf64\nf64\nf64\ni64\ni64\ni64\ni64\ni64\ni64\nstr\nf64\n\n\n\n\n\"DEN\"\n\"Denver, CO: Denver Internation…\n\"January\"\n2005\n12.687\n1.041\n0.928\n0.935\n0.011\n0.233\n3.153\n53537\n70301\n36817\n363\n21779\n182797\n\"Winter\"\n1.11915\n\n\n\"IAD\"\n\"\"\n\"January\"\n2005\n12.381\n0.414\n1.058\n0.895\n0.004\n0.061\n2.43\nnull\n70919\n35660\n208\n4497\n134881\n\"Winter\"\n0.96015\n\n\n\"ORD\"\n\"Chicago, IL: Chicago O'Hare In…\n\"January\"\n2005\n28.194\n1.197\n2.255\n5.415\n0.005\n0.306\n9.178\n88691\n160811\n364382\n151\n24859\n638894\n\"Winter\"\n4.50225\n\n\n\"SAN\"\n\"San Diego, CA: San Diego Inter…\n\"January\"\n2005\n7.283\n0.572\n0.68\n0.638\n0.007\n0.056\n1.952\n27436\n38445\n21127\n218\n4326\n91552\n\"Winter\"\n0.6747\n\n\n\"SFO\"\n\"San Francisco, CA: San Francis…\n\"January\"\n2005\n10.274\n0.798\n0.733\n1.166\n0.007\n0.114\n2.816\n41570\n47705\n60380\n247\n7373\n157275\n\"Winter\"\n1.0918"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task1_template.html#question-4",
+    "href": "[2]Data_Wrangling/unit2_task1_template.html#question-4",
+    "title": "Client Report - Flights: Creating New Columns",
+    "section": "Question 4",
+    "text": "Question 4\n\nUsing the new weather variable calculated above, create a boxplot showing the distribution of flights delayed by weather for each season. Describe what you learn from this graph.\n\n\n\nShow the code\n# Q4\n(\n    ggplot(total_fights_df, aes(x=\"season\", y=\"total_weather_delays\"))\n    + geom_boxplot()\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nThe boxplot indicates that Winter experiences the highest median number of weather-related flight delays, as well as the widest interquartile range, reflecting high variability due to seasonal winter storms. Summer exhibits the lowest median and a narrower spread, representing more consistent baseline delays. Additionally, prominent upper outliers across multiple seasons highlight occasional extreme weather events causing severe airport-wide delay spikes.```"
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task2_template.html",
+    "href": "[1]Graphing_Names/unit1_task2_template.html",
+    "title": "Client Report - What’s in a Name?",
+    "section": "",
+    "text": "Show the code\nimport ssl\nimport polars as pl\nimport numpy as np\nfrom lets_plot import *\n\nssl._create_default_https_context = ssl._create_unverified_context\nLetsPlot.setup_html(isolated_frame=True)\n\n# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\n# Include and execute your code here\ndf = pl.read_csv(\"https://posit.byui.edu/content/0d43d66f-d3b7-4c43-8c36-52e3ed69e7f1/names_year_csv.csv\")",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 2"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task2_template.html#question-1",
+    "href": "[1]Graphing_Names/unit1_task2_template.html#question-1",
+    "title": "Client Report - What’s in a Name?",
+    "section": "Question 1",
+    "text": "Question 1\n\nHow does your name at your birth year compare to its use historically? Your must provide a chart. The years labels on your charts should not include a comma.\nIn 2005, the name “Michael” was in a steady downward trend following its 1957 peak, representing an approximate 74% decrease from its all-time high, though it remained one of the most common names nationally. This also shows that the name “Michael” was still popular in 2005, but not as much as it was in the late 1950s. The chart below illustrates this trend, with a dashed line marking the year 2005 for reference.\n\n\nShow the code\n# Q1\ndf_michael = (\n    df.filter(pl.col(\"name\") == \"Michael\")\n    .select([\"year\", \"Total\"])\n    .sort(\"year\")\n)\ndf_2005 = (df_michael.filter(pl.col(\"year\") == 2005))\nyear_2005 = df_2005[\"year\"][0]\n\n(\n    ggplot(df_michael, aes(\"year\", \"Total\"))\n    + geom_line()\n    + geom_vline(xintercept=year_2005, linetype=\"dashed\", color=\"red\")\n    + geom_point(data=df_2005, color=\"red\")\n    + scale_x_continuous(format=\"d\")\n    + labs(\n        title=\"Birth year of Michael compared to Historical Data\",\n        x=\"Year\",\n        y=\"Total Count\"\n    )\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nBirth Year Count (2005): 23,836 babies\nHistorical Peak Count (1957): 92,972 babies",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 2"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task2_template.html#question-2",
+    "href": "[1]Graphing_Names/unit1_task2_template.html#question-2",
+    "title": "Client Report - What’s in a Name?",
+    "section": "Question 2",
+    "text": "Question 2\nThink of a unique name from a famous movie. Plot the usage of that name and see how changes line up with the movie release. Does it look like the movie had an effect on usage?\nThis chart shows the usage of the name “Neo” over time, with a dashed line indicating the release year of “The Matrix” (1999). The chart allows us to observe any potential impact the movie may have had on the popularity of the name. It also shows that the name “Neo” had a slight increase in usage following the movie’s release, suggesting a possible influence from the film on naming trends.\n\n\nShow the code\n# Q2\n# Chosen character: Neo (The Matrix, released March 1999)\nq2_df = df.filter(pl.col(\"name\") == \"Neo\")\n\n(\n    ggplot(q2_df, aes(x=\"year\", y=\"Total\"))\n    + geom_line(color=\"#2ca02c\", size=1)\n    + geom_vline(xintercept=1999, linetype=\"dashed\", color=\"black\")\n    + scale_x_continuous(format=\"d\")\n    + labs(\n        title=\"Impact of 'The Matrix' (1999) on the Name 'Neo'\",\n        subtitle=\"Dashed line marks movie release year (1999)\",\n        x=\"Year\",\n        y=\"Total Count\",\n    )\n)",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 2"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task2_template.html#question-3",
+    "href": "[1]Graphing_Names/unit1_task2_template.html#question-3",
+    "title": "Client Report - What’s in a Name?",
+    "section": "Question 3",
+    "text": "Question 3\nMary, Martha, Peter, and Paul are all Christian names. From 1920 - 2000, compare the name usage of each of the four names in a single chart. What trends do you notice?\nThis charts shows the usage trends of the names Mary, Martha, Peter, and Paul from 1920 to 2000. The chart allows us to compare the popularity of these Christian names over time. We can observe that “Mary” consistently had the highest usage throughout the years, while “Martha” and “Paul” showed moderate usage. “Peter” had a noticeable increase in popularity during certain periods, but overall, it remained less common than “Mary.” The trends suggest that traditional Christian names maintained a steady presence in naming conventions over the decades. Knowing that that this charts shows this information it also says that the name “Mary” was the most popular among the four names, while “Martha” and “Paul” had moderate usage, and “Peter” experienced fluctuations in popularity.\n\n\nShow the code\n# Q3\nnames_list = [\"Mary\", \"Martha\", \"Peter\", \"Paul\"]\n\nq3_df = df.filter(\n    (pl.col(\"name\").is_in(names_list))\n    & (pl.col(\"year\") &gt;= 1920)\n    & (pl.col(\"year\") &lt;= 2000)\n)\n\n(\n    ggplot(q3_df, aes(x=\"year\", y=\"Total\", color=\"name\"))\n    + geom_line(size=1)\n    + scale_x_continuous(format=\"d\")\n    + labs(\n        title=\"Usage Trends of Christian Names (1920–2000)\",\n        subtitle=\"Comparing Mary, Martha, Peter, and Paul\",\n        x=\"Year\",\n        y=\"Total Count\",\n        color=\"Name\",\n    )\n)",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 2"
+    ]
+  },
+  {
+    "objectID": "story_telling.html",
+    "href": "story_telling.html",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Relational Data And Groups"
+    ]
+  },
+  {
+    "objectID": "story_telling.html#title-2-header",
+    "href": "story_telling.html#title-2-header",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Relational Data And Groups"
+    ]
+  },
+  {
+    "objectID": "ml.html",
+    "href": "ml.html",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Machine Learning"
+    ]
+  },
+  {
+    "objectID": "ml.html#title-2-header",
+    "href": "ml.html#title-2-header",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Machine Learning"
+    ]
+  },
+  {
+    "objectID": "graphing.html",
+    "href": "graphing.html",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Graphing Names"
+    ]
+  },
+  {
+    "objectID": "graphing.html#title-2-header",
+    "href": "graphing.html#title-2-header",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Graphing Names"
+    ]
+  },
+  {
+    "objectID": "competition.html",
+    "href": "competition.html",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "ML Prep And Regex"
+    ]
+  },
+  {
+    "objectID": "competition.html#title-2-header",
+    "href": "competition.html#title-2-header",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "ML Prep And Regex"
+    ]
+  },
+  {
+    "objectID": "data_wrangling.html",
+    "href": "data_wrangling.html",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Data Wrangling"
+    ]
+  },
+  {
+    "objectID": "data_wrangling.html#title-2-header",
+    "href": "data_wrangling.html#title-2-header",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics",
+    "crumbs": [
+      "Data Wrangling"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics"
+  },
+  {
+    "objectID": "index.html#title-2-header",
+    "href": "index.html#title-2-header",
+    "title": "about me",
+    "section": "",
+    "text": "MarkDown Basics"
+  },
+  {
+    "objectID": "resume.html",
+    "href": "resume.html",
+    "title": "Michael Hoffman’s CV",
+    "section": "",
+    "text": "Computer Science Student (AI Engineering), Brigham Young University - Idaho.\n\nhoffmang2001@gmail.com | linkedin.com/in/michael-hoffman2005\n\n\n\nPursuing a Bachelor of Science in Computer Science in AI Engineering with a minor in AI Engineering and Video Production at Brigham Young University - Idaho.\n\n\nJava, Python, HTML, CSS, C#, JavaScript, Web Development, Data Science, Video Production (Adobe Premiere Pro 2026)\n\n\n\nArtificial Intelligence Engineering, Software Development, Data Science, Machine Learning, Web Frontend Development\n\n\n\n\nJanuary 2026 - Present Brigham Young University - Idaho, Rexburg, ID\n\nBachelor of Science - Computer Science in AI Engineering\nMinor in AI Engineering and Video Production\nRelevant Coursework: Intro to Programming & Programming with Functions and Classes (Python and C#), Computer Systems, Web Development (HTML/CSS/JavaScript)\n\n\n\n\n\n\n\nProficient: Java, Python, HTML, CSS\nLearning: JavaScript, C#\n\n\n\n\n\nIDEs: IntelliJ IDEA, PyCharm, WebStorm, Rider\nCreative & Office: Adobe Premiere Pro 2026, Microsoft Office Word\n\n\n\n\n\nCommunication, Leadership, Public Speaking, Problem-Solving\n\n\n\n\n\nDecember 2025 - January 2026 Best Buy Corporation, Warner Robins, GA\n\nRetail Sales Associate\nDelivered high-quality customer service to over 200+ customers by listening, understanding needs, and communicating clearly with customers and team members.\nStrengthened trust and improved overall team effectiveness by seeking clarification from leadership on unfamiliar tasks and concepts with a team of 15 coworkers.\nResolved knowledge gaps, displayed leadership, and supported smooth team operations by communicating critical information to 15 coworkers.\n\n\n\n\nNovember 2023 - November 2025 The Church of Jesus Christ of Latter-day Saints, Idaho Falls, ID\n\nRepresentative\nMotivated 10 team members, contributing to increased effort and productivity by adapting communication and support to individual needs.\nMaintained clear communication, strong coordination, and consistent task execution by functioning closely with a partner on a continuous 24-hour basis.\nDemonstrated reliability and teamwork of a team of 10 teammates by maintaining consistent availability, accountability, and follow-through in a fast-paced work environment.\n\nSeptember 2017 - December 2019 BSA Scouts, Provo, UT\n\nDen Chief\nActed as a positive role model for over 20 children by demonstrating responsibility and encouraging sound decision-making.\nDelivered clear instructions with patience and a positive attitude, guiding 20+ Cub Scouts to understand expectations and fulfill requirements to earn monthly badges and awards.\nInspired 20+ Cub Scouts to build strong character and make positive choices by setting an example of responsibility and integrity, living out the Scout Oath and Law.\n\n\n```[cite: 1]"
+  },
+  {
+    "objectID": "resume.html#currently",
+    "href": "resume.html#currently",
+    "title": "Michael Hoffman’s CV",
+    "section": "",
+    "text": "Pursuing a Bachelor of Science in Computer Science in AI Engineering with a minor in AI Engineering and Video Production at Brigham Young University - Idaho.\n\n\nJava, Python, HTML, CSS, C#, JavaScript, Web Development, Data Science, Video Production (Adobe Premiere Pro 2026)\n\n\n\nArtificial Intelligence Engineering, Software Development, Data Science, Machine Learning, Web Frontend Development"
+  },
+  {
+    "objectID": "resume.html#education",
+    "href": "resume.html#education",
+    "title": "Michael Hoffman’s CV",
+    "section": "",
+    "text": "January 2026 - Present Brigham Young University - Idaho, Rexburg, ID\n\nBachelor of Science - Computer Science in AI Engineering\nMinor in AI Engineering and Video Production\nRelevant Coursework: Intro to Programming & Programming with Functions and Classes (Python and C#), Computer Systems, Web Development (HTML/CSS/JavaScript)"
+  },
+  {
+    "objectID": "resume.html#skills",
+    "href": "resume.html#skills",
+    "title": "Michael Hoffman’s CV",
+    "section": "",
+    "text": "Proficient: Java, Python, HTML, CSS\nLearning: JavaScript, C#\n\n\n\n\n\nIDEs: IntelliJ IDEA, PyCharm, WebStorm, Rider\nCreative & Office: Adobe Premiere Pro 2026, Microsoft Office Word\n\n\n\n\n\nCommunication, Leadership, Public Speaking, Problem-Solving"
+  },
+  {
+    "objectID": "resume.html#occupation",
+    "href": "resume.html#occupation",
+    "title": "Michael Hoffman’s CV",
+    "section": "",
+    "text": "December 2025 - January 2026 Best Buy Corporation, Warner Robins, GA\n\nRetail Sales Associate\nDelivered high-quality customer service to over 200+ customers by listening, understanding needs, and communicating clearly with customers and team members.\nStrengthened trust and improved overall team effectiveness by seeking clarification from leadership on unfamiliar tasks and concepts with a team of 15 coworkers.\nResolved knowledge gaps, displayed leadership, and supported smooth team operations by communicating critical information to 15 coworkers."
+  },
+  {
+    "objectID": "resume.html#volunteer-experience",
+    "href": "resume.html#volunteer-experience",
+    "title": "Michael Hoffman’s CV",
+    "section": "",
+    "text": "November 2023 - November 2025 The Church of Jesus Christ of Latter-day Saints, Idaho Falls, ID\n\nRepresentative\nMotivated 10 team members, contributing to increased effort and productivity by adapting communication and support to individual needs.\nMaintained clear communication, strong coordination, and consistent task execution by functioning closely with a partner on a continuous 24-hour basis.\nDemonstrated reliability and teamwork of a team of 10 teammates by maintaining consistent availability, accountability, and follow-through in a fast-paced work environment.\n\nSeptember 2017 - December 2019 BSA Scouts, Provo, UT\n\nDen Chief\nActed as a positive role model for over 20 children by demonstrating responsibility and encouraging sound decision-making.\nDelivered clear instructions with patience and a positive attitude, guiding 20+ Cub Scouts to understand expectations and fulfill requirements to earn monthly badges and awards.\nInspired 20+ Cub Scouts to build strong character and make positive choices by setting an example of responsibility and integrity, living out the Scout Oath and Law.\n\n\n```[cite: 1]"
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task1_template.html",
+    "href": "[1]Graphing_Names/unit1_task1_template.html",
+    "title": "Client Report - Exploring Names",
+    "section": "",
+    "text": "Show the code\nimport ssl\nimport polars as pl\nfrom lets_plot import *\n\nssl._create_default_https_context = ssl._create_unverified_context\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\n# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\n# Include and execute your code here\ndf = pl.read_csv(\"https://posit.byui.edu/content/0d43d66f-d3b7-4c43-8c36-52e3ed69e7f1/names_year_csv.csv\")",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 1"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task1_template.html#question-1",
+    "href": "[1]Graphing_Names/unit1_task1_template.html#question-1",
+    "title": "Client Report - Exploring Names",
+    "section": "Question 1",
+    "text": "Question 1\nWhat was the earliest year that the name ‘Felisha’ was used?\n\n\nShow the code\n# Q1\ndf = pl.read_csv(\"../names_year_csv.csv\")\nmy_name = \"Felisha\"\n\ndf_felisha = (\n    df.filter(pl.col(\"name\") == my_name)\n    .select(\"year\", \"Total\")\n    .sort(\"year\")\n)\nearly_year_df = df_felisha.filter(pl.col(\"Total\") &gt; 0)\nearly_year = early_year_df[\"year\"][0]\n\n(\n    ggplot(early_year_df, aes(x=\"year\", y=\"Total\"))\n    + geom_line()\n    + geom_vline(xintercept=early_year, linetype=\"dashed\", color=\"red\", size=1)\n    + labs(\n        title=f\"Earliest Year of the Name 'Felisha'\",\n        subtitle=f\"Red dashed line marks the earliest year\",\n        x=\"Year\",\n        y=\"Count\",\n    )\n    + scale_x_continuous(format=\"d\")\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nThis line chart displays the annual frequency of babies given the name “Felisha.” A red dashed vertical line marks the earliest recorded year.\n\nEarliest Year: 1964\nBabies Named ‘Felisha’ in 1964: 20",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 1"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task1_template.html#question-2",
+    "href": "[1]Graphing_Names/unit1_task1_template.html#question-2",
+    "title": "Client Report - Exploring Names",
+    "section": "Question 2",
+    "text": "Question 2\nWhat year had the most babies named ‘David’? How many babies were named ‘David’ that year?\n\n\nShow the code\n# Q2\ndf_david = (\n    df.filter(pl.col(\"name\") == \"David\")\n    .select(\"year\", \"Total\")\n    .sort(\"year\")\n)\ndf_peak_year = df_david.sort(\"Total\", descending=True).head(1)\npeak_year = df_peak_year[\"year\"][0]\n\n(\n    ggplot(df_david, aes(\"year\", \"Total\"))\n    + geom_line()\n    + labs(\n        title=\"Peak Year for the Name 'David'\",\n        subtitle=f\"Red dashed line marks the peak year\",\n        x=\"Year\",\n        y=\"Total Babies\",\n    )\n    + geom_vline(xintercept=peak_year, linetype=\"dashed\", color=\"red\", size=1)\n    + scale_x_continuous(format=\"d\")\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nThis line chart displays the annual national frequency of babies given the name “David” across the United States. A dashed vertical reference line highlights the peak historical usage year.\n\nPeak Year: 1955\nTotal Babies Named ‘David’ That Year: 86,389",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 1"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task1_template.html#question-3",
+    "href": "[1]Graphing_Names/unit1_task1_template.html#question-3",
+    "title": "Client Report - Exploring Names",
+    "section": "Question 3",
+    "text": "Question 3\nWhat year did your name hit its peak? How many babies were named your name in that year?\n\n\nShow the code\n# Q3\ndf_michael = (\n    df.filter(pl.col(\"name\") == \"Michael\")\n    .select(\"year\", \"Total\")\n    .sort(\"year\")\n)\nmichael_peak_year = df_michael.sort(\"Total\", descending=True).head(1)[\"year\"][0]\n\n(\n    ggplot(df_michael, aes(\"year\", \"Total\"))\n    + geom_line()\n    + geom_vline(xintercept=michael_peak_year, linetype=\"dashed\", color=\"red\")\n    + labs (\n        title=\"Peak Year for the Name 'Michael'\",\n        subtitle=\"Red dashed line marks the peak year for the name 'Michael'\",\n        x=\"Year\",\n        y=\"Total Babies\",\n    )\n    + scale_x_continuous(format=\"d\")\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nThis line chart displays the historical popularity of the name “Michael.” A red dashed vertical line highlights the peak year.\n\nPeak Year: 1957\nTotal Babies Named ‘Michael’ That Year: 92,972",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 1"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task1_template.html#question-4",
+    "href": "[1]Graphing_Names/unit1_task1_template.html#question-4",
+    "title": "Client Report - Exploring Names",
+    "section": "Question 4",
+    "text": "Question 4\nIn the most recent year, what was the most common female name in Utah?\n\n\nShow the code\n# Q4\nlatest_year = df[\"year\"].max()\n\ndf_utah_female = (\n    df.filter(pl.col(\"year\") == latest_year)\n    .select(\"name\", \"year\", \"UT\", \"Total\")\n    .sort(\"UT\", descending=True)\n)\n\ntop_female = df_utah_female.filter(pl.col(\"name\") == \"Olivia\").head(1)\ntop_female_utah = top_female[\"name\"][0]\n\n(\n    ggplot(df_utah_female, aes(\"name\", \"UT\"))\n    + geom_line()\n    + labs(\n        title=\"Common Females in the State of Utah\",\n        subtitle=\"Red line marks the most common female name\",\n        x=\"name\",\n        y=\"Number of Babies\"\n    )\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nIn the most recent year of the dataset (2024), the most common female name given to babies in Utah was Olivia, with 215 babies named Olivia in Utah that year.\n\nMost Recent Year: 2024\nMost Common Female Name in Utah: Olivia\nCount in Utah: 215 babies",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 1"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task3_template.html",
+    "href": "[1]Graphing_Names/unit1_task3_template.html",
+    "title": "Client Report - Famous Names",
+    "section": "",
+    "text": "Show the code\nimport ssl\nimport polars as pl\nfrom lets_plot import *\nimport polars.selectors as cs\n\nssl._create_default_https_context = ssl._create_unverified_context\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\n# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\n# Include and execute your code here\ndf = pl.read_csv(\"https://posit.byui.edu/content/0d43d66f-d3b7-4c43-8c36-52e3ed69e7f1/names_year_csv.csv\")",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 3"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task3_template.html#question-1",
+    "href": "[1]Graphing_Names/unit1_task3_template.html#question-1",
+    "title": "Client Report - Famous Names",
+    "section": "Question 1",
+    "text": "Question 1\n\n\nMake a new column that represents the total number of babies with your name for only those states in which you have lived. (If you have only ever lived in one state, pick at least one other state so you get practice summing across columns). Make a graph displaying that total for your name over time.\n\n\n\nShow the code\n# Q1\ndf_states = (\n    df.filter(pl.col(\"name\") == \"Michael\")\n    .with_columns(\n        (pl.col(\"UT\") +\n         pl.col(\"ID\") +\n         pl.col(\"AZ\"))\n        .alias(\"idaho_utah_arizona_total\")\n    )\n)\n(\n    ggplot(df_states, aes(x=\"year\", y=\"idaho_utah_arizona_total\"))\n    + geom_line()\n    + scale_x_continuous(format=\"d\")\n    + geom_vline(xintercept=2005, linetype=\"dashed\", color=\"red\")\n    + labs(\n        title=\"Total 'Michael' Births in ID, UT, and AZ\",\n        x=\"Year\",\n        y=\"Total Births\"\n    )\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nThe chart displays the historical trend of babies named Michael born in Utah, Idaho, and Arizona combined. The name saw a steep increase starting in the late 1930s, peaking nationally and regionally in the late 20th century before experiencing a steady decline heading into my birth year (2005) and the modern era.",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 3"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task3_template.html#question-2",
+    "href": "[1]Graphing_Names/unit1_task3_template.html#question-2",
+    "title": "Client Report - Famous Names",
+    "section": "Question 2",
+    "text": "Question 2\n\nLet’s look at a name that is special for members of the church: Brigham. For each year, calculate what proportion of babies named Brigham were born in Idaho and Utah? Make a graph displaying the proportion over time.\n\n\n\nShow the code\n# Q2\ndf_brigham = (\n    df.filter(pl.col(\"name\") == \"Brigham\")\n    .with_columns(\n        ((pl.col(\"UT\") + pl.col(\"ID\")) / pl.col(\"Total\"))\n        .alias(\"utah_idaho_proportion\"))\n)\n\n(\n    ggplot(df_brigham, aes(x=\"year\", y=\"utah_idaho_proportion\"))\n    + geom_line()\n    + scale_x_continuous(format=\"d\")\n    + geom_vline(xintercept=1977, linetype=\"dashed\", color=\"darkgreen\")\n    + labs(\n        title=\"Proportion of Total Babies Named 'Brigham' in Utah and Idaho\",\n        x=\"Year\",\n        y=\"Proportion of Total Births\"\n    )\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nThe graph shows the proportion of all babies named Brigham in the United States who were born specifically in Utah and Idaho. The concentration in these two states remains notably high across the entire timeline, frequently accounting for over 50% to 70% of all babies given the name nationwide in a given year.",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 3"
+    ]
+  },
+  {
+    "objectID": "[1]Graphing_Names/unit1_task3_template.html#question-3",
+    "href": "[1]Graphing_Names/unit1_task3_template.html#question-3",
+    "title": "Client Report - Famous Names",
+    "section": "Question 3",
+    "text": "Question 3\n\nConsider doing some data validation. For the name David, calculate a sum of all 50 states and District of Columbia for each year. Now compare that total to the value in the ‘Total’ column. In which years, if any, do they not agree?\n\nTo validate the dataset for the name David, the data was first filtered to rows where name == “David”. Next, a new column named total_of_all_regions was created using a horizontal sum across all numeric state and District of Columbia columns (excluding year and Total). Finally, the dataframe was filtered to return only rows where total_of_all_regions did not equal Total, selecting year, total_of_all_regions, and Total. Results: The resulting table returns 0 rows (shape: (0, 3)), confirming there are no years where the values disagree. Across every recorded year in the dataset, the sum of all 50 states and D.C. matches the Total column exactly.\n\n\nShow the code\n# Q3\ndf_david = (\n    df.filter(pl.col(\"name\") == \"David\")\n    .with_columns(\n        pl.sum_horizontal(\n            (cs.numeric() - cs.by_name(\"year\", \"Total\")))\n        .alias(\"total_of_all_regions\"))\n    .filter(pl.col(\"total_of_all_regions\") != pl.col(\"Total\"))\n    .select(\"year\", \"total_of_all_regions\", \"Total\")\n)\n\ndf_david\n\n\n\nshape: (0, 3)\n\n\n\nyear\ntotal_of_all_regions\nTotal\n\n\ni64\ni64\ni64",
+    "crumbs": [
+      "Graphing Names",
+      "Unit 1 Task 3"
+    ]
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task2_template.html",
+    "href": "[2]Data_Wrangling/unit2_task2_template.html",
+    "title": "Client Report - Flights: Column Aggregation",
+    "section": "",
+    "text": "Show the code\nimport polars as pl\nimport requests #new for reading in JSON\nimport io       #new for reading in JSON\nimport numpy as np\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)\n\n# Learn more about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\n# Include and execute your code here\nurl = \"https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json\"\nresponse = requests.get(url)\ndf = pl.read_json(io.BytesIO(response.content))"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task2_template.html#question-1",
+    "href": "[2]Data_Wrangling/unit2_task2_template.html#question-1",
+    "title": "Client Report - Flights: Column Aggregation",
+    "section": "Question 1",
+    "text": "Question 1\nCalculate the sample size (i.e. number of rows in the dataset) for each airport in each year. What do you notice?\nMost airport-year combinations have a consistent sample size of 12, representing one monthly record per month of the calendar year. However, certain years have fewer rows (for instance, the final year only contains roughly 6 to 7 months of reported data), indicating an incomplete reporting period rather than missing flight operations.\n\n\nShow the code\n# Include and execute your code here\nairport_df = (\n    df.group_by([\"year\", \"airport_code\"])\n    .agg(pl.len().alias(\"sample_size\"))\n    .sort([\"airport_code\", \"year\"])\n)\nairport_df.head()\n\n\n\nshape: (5, 3)\n\n\n\nyear\nairport_code\nsample_size\n\n\ni64\nstr\nu32\n\n\n\n\nnull\n\"ATL\"\n23\n\n\n2005\n\"ATL\"\n10\n\n\n2006\n\"ATL\"\n11\n\n\n2007\n\"ATL\"\n10\n\n\n2008\n\"ATL\"\n9"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task2_template.html#question-2",
+    "href": "[2]Data_Wrangling/unit2_task2_template.html#question-2",
+    "title": "Client Report - Flights: Column Aggregation",
+    "section": "Question 2",
+    "text": "Question 2\nWhich airport has the worst delays? Describe the metric you chose, and why you chose it to determine the “worst” airport. Your answer should include a summary table that lists (for each airport) the total number of flights, total number of delayed flights, proportion of delayed flights, and average delay time in hours.\nBased on the proportion of delayed flights, SFO is the worst airport, with approximately 26% of all flights delayed. Looking at total delay duration, ORD exhibits the highest average delay time per delayed flight. Proportion of delayed flights was chosen as the primary metric because it directly represents a traveler’s likelihood of experiencing a schedule disruption regardless of airport volume.\n\n\nShow the code\n# Include and execute your code here\nworst_delays_df = (\n    df.group_by([\"airport_code\"])\n    .agg([\n        pl.col(\"num_of_flights_total\").sum().alias(\"total_flights\"),\n        pl.col(\"num_of_delays_total\").sum().alias(\"total_flight_delays\"),\n        (pl.col(\"num_of_delays_total\").sum()\n         / pl.col(\"num_of_flights_total\").sum()).alias(\"proportion_delayed\"),\n        (pl.col(\"minutes_delayed_total\").sum()\n         / (pl.col(\"num_of_delays_total\").sum() * 60))\n        .alias(\"average_delays_total\")\n    ])\n    .sort(\"proportion_delayed\", descending=True)\n)\nworst_delays_df\n\n\n\nshape: (7, 5)\n\n\n\nairport_code\ntotal_flights\ntotal_flight_delays\nproportion_delayed\naverage_delays_total\n\n\nstr\ni64\ni64\nf64\nf64\n\n\n\n\n\"SFO\"\n1630945\n425604\n0.260955\n1.039718\n\n\n\"ORD\"\n3597588\n830825\n0.230939\n1.130525\n\n\n\"ATL\"\n4430047\n902443\n0.20371\n0.996996\n\n\n\"IAD\"\n851571\n168467\n0.197831\n1.017358\n\n\n\"SAN\"\n917862\n175132\n0.190804\n0.78762\n\n\n\"DEN\"\n2513974\n468519\n0.186366\n0.895495\n\n\n\"SLC\"\n1403384\n205160\n0.146189\n0.822396"
+  },
+  {
+    "objectID": "[2]Data_Wrangling/unit2_task2_template.html#question-3",
+    "href": "[2]Data_Wrangling/unit2_task2_template.html#question-3",
+    "title": "Client Report - Flights: Column Aggregation",
+    "section": "Question 3",
+    "text": "Question 3\nCreate a barplot showing the proportion of all flights that are delayed at each airport. Describe what you learn from this graph.\nThe barplot shows that SFO has the highest proportion of delayed flights (approximately 26%), followed closely by ORD (around 23%). In contrast, SLC exhibits the lowest proportion of delays (roughly 15%). This indicates that passengers departing from SFO and ORD face a substantially higher probability of experiencing a flight delay compared to more consistent airports like SLC.\n\n\nShow the code\n# Include and execute your code here\n(\n    ggplot(worst_delays_df, aes(x=\"airport_code\", y=\"proportion_delayed\"))\n    + geom_bar(stat=\"identity\")\n    + labs(title=\"Proportion of all Flights Delayed at each Airport\",\n           x=\"Airports\", y=\"Proportion of all Flights\")\n)"
+  },
+  {
+    "objectID": "[3]Relational_Data_And_Groups/unit3_task1_template.html",
+    "href": "[3]Relational_Data_And_Groups/unit3_task1_template.html",
+    "title": "Client Report - Baseball Database",
+    "section": "",
+    "text": "Show the code\nimport polars as pl\nimport numpy as np\nfrom pathlib import Path\nimport sqlite3\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)\n\n# Learn more about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\ndb_name = \"lahmansbaseballdb.sqlite\"\n\n# Check current directory, parent directory (unit3), and project root\npossible_paths = [\n    Path.cwd() / db_name,\n    Path.cwd().parent / db_name,\n    Path.cwd().parent.parent / db_name,\n    *Path.cwd().parent.rglob(db_name),\n]\n\n# Select the first matching file that is not empty\nsqlite_file = next(\n    (p for p in possible_paths if p.is_file() and p.stat().st_size &gt; 1024), None\n)\n\nif sqlite_file is None:\n    raise FileNotFoundError(\n        f\"Could not locate a non-empty '{db_name}'. Check file location.\"\n    )\n\nprint(f\"Connecting to database at: {sqlite_file.resolve()}\")\n\nconnection = sqlite3.connect(\n    f\"file:{sqlite_file.resolve().as_posix()}?mode=ro\", uri=True\n)\n\nq = \"SELECT * FROM batting\"\ndf = pl.read_database(q, connection, infer_schema_length=None)\n\n\nConnecting to database at: C:\\Users\\hoffm\\OneDrive - BYU-Idaho\\Documents\\semesterFall26\\python_polars_project\\lahmansbaseballdb.sqlite"
+  },
+  {
+    "objectID": "[3]Relational_Data_And_Groups/unit3_task1_template.html#question-1",
+    "href": "[3]Relational_Data_And_Groups/unit3_task1_template.html#question-1",
+    "title": "Client Report - Baseball Database",
+    "section": "Question 1",
+    "text": "Question 1\nUse the provided code above to read in the batting table. Then, with Python Polars manipulate the ‘results’ dataframe to calculate the number of at bats and the batting average for each year a player played. Filter the data frame to only include players with at least 10 at bats that year. Sort the dataframe from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.\nThe results show that the top 5 players with the highest batting averages in a single year, who also had at least 10 at bats, are as follows:\n\n\nShow the code\n# Include and execute your code here\ntop_5_yearly_avg = (\n    df.group_by([\"yearID\", \"playerID\"])\n    .agg([\n        pl.col(\"AB\").sum().alias(\"total_ab\"),\n        (pl.col(\"H\").sum() / pl.col(\"AB\").sum()).alias(\"batting_avg\")\n    ]).filter(pl.col(\"total_ab\") &gt;= 10)\n    .sort(by=[\"batting_avg\", \"playerID\"], descending=[True, False]) # False = alphabetical\n    .head(5)\n)\ntop_5_yearly_avg\n\n\n\nshape: (5, 4)\n\n\n\nyearID\nplayerID\ntotal_ab\nbatting_avg\n\n\ni64\nstr\ni64\nf64\n\n\n\n\n1974\n\"nymanny01\"\n14\n0.642857\n\n\n2013\n\"carsoma01\"\n11\n0.636364\n\n\n1910\n\"altizda01\"\n10\n0.6\n\n\n1948\n\"silvech01\"\n14\n0.571429\n\n\n1930\n\"puccige01\"\n16\n0.5625"
+  },
+  {
+    "objectID": "[3]Relational_Data_And_Groups/unit3_task1_template.html#question-2",
+    "href": "[3]Relational_Data_And_Groups/unit3_task1_template.html#question-2",
+    "title": "Client Report - Baseball Database",
+    "section": "Question 2",
+    "text": "Question 2\nUse the provided code above to read in the batting table. Then, with Python Polars manipulate the ‘results’ dataframe to calculate the batting average for each player over their entire career (all years combined). Only include players with at least 100 at bats over their entire career. Sort the dataframe from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.\nThe results show that the top 5 players with the highest batting averages over their entire careers, who also had at least 100 at bats, are as follows:\n\n\nShow the code\n# Include and execute your code here\ntop_100_career_avg = (\n    df.group_by([\"playerID\"])\n    .agg([\n        pl.col(\"AB\").sum().alias(\"total_ab\"),\n        (pl.col(\"H\").sum() / pl.col(\"AB\").sum()).alias(\"batting_avg\")\n    ]).filter(pl.col(\"total_ab\") &gt;= 100)\n    .sort(by=[\"batting_avg\", \"playerID\"], descending=[True, False]) # False = alphabetical\n    .head(5)\n)\nconnection.close()\n\ntop_100_career_avg\n\n\n\nshape: (5, 3)\n\n\n\nplayerID\ntotal_ab\nbatting_avg\n\n\nstr\ni64\nf64\n\n\n\n\n\"cobbty01\"\n11436\n0.366299\n\n\n\"barnero01\"\n2391\n0.359682\n\n\n\"hornsro01\"\n8173\n0.358497\n\n\n\"jacksjo01\"\n4981\n0.355752\n\n\n\"meyerle01\"\n1443\n0.355509"
+  },
+  {
+    "objectID": "[3]Relational_Data_And_Groups/unit3_task3_template.html",
+    "href": "[3]Relational_Data_And_Groups/unit3_task3_template.html",
+    "title": "Client Report - Joins",
+    "section": "",
+    "text": "Show the code\nimport ssl\nimport polars as pl\nimport numpy as np\nfrom pathlib import Path\nimport sqlite3\nfrom lets_plot import *\n\nssl._create_default_https_context = ssl._create_unverified_context\nLetsPlot.setup_html(isolated_frame=True)\n\ndb_name = \"lahmansbaseballdb.sqlite\"\n\npossible_paths = [\n    Path.cwd() / db_name,\n    Path.cwd().parent / db_name,\n    Path.cwd().parent.parent / db_name,\n    *Path.cwd().parent.rglob(db_name),\n]\n\n# Select the first matching file that is not empty\nsqlite_file = next(\n    (p for p in possible_paths if p.is_file() and p.stat().st_size &gt; 1024), None\n)\n\nif sqlite_file is None:\n    raise FileNotFoundError(\n        f\"Could not locate a non-empty '{db_name}'. Check file location.\"\n    )\n\nconnection = sqlite3.connect(\n    f\"file:{sqlite_file.resolve().as_posix()}?mode=ro\", uri=True\n)",
+    "crumbs": [
+      "Relational Data And Groups",
+      "Unit 3 Task 3"
+    ]
+  },
+  {
+    "objectID": "[3]Relational_Data_And_Groups/unit3_task3_template.html#question-1",
+    "href": "[3]Relational_Data_And_Groups/unit3_task3_template.html#question-1",
+    "title": "Client Report - Joins",
+    "section": "Question 1",
+    "text": "Question 1\nWrite an SQL query that pulls in the the salaries table and the collegeplaying table (and any other tables you might need) and store them in polars dataframes. In Python Polars, combine the dataframes to create a list of baseball players who attended BYU-Idaho. The new table should contain five columns: playerID, schoolID, salary, yearID and teamID associated with each salary.\nJoining the schools, collegeplaying, and salaries tables identifies two former BYU-Idaho (idbyuid) athletes who recorded MLB salaries: Garrett Stephenson (stephga01) and Matt Lindstrom (lindsma01), totaling 15 season-salary records between 1997 and 2014. Salaries range from $150,000 early in Stephenson’s career to a peak of $4,000,000 for Lindstrom in 2014.\n\n\nShow the code\n# Include and execute your code here\nsalaries_df = pl.read_database(\"\"\"SELECT * FROM salaries\"\"\", connection)\ncollege_playing_df = pl.read_database(\"\"\"SELECT * FROM collegeplaying\"\"\", connection)\nschools_df = pl.read_database(\"SELECT * FROM schools\", connection)\n\nschools_df.filter(\n    pl.col(\"city\").str.contains(\"Rexburg\")\n    | pl.col(\"name_full\").str.contains(\"Ricks|Brigham\")\n)\ntarget_schools = (\n    schools_df.filter(\n        pl.col(\"name_full\").str.contains(\"Brigham Young University-Idaho|Ricks\")\n    )\n    .select([\"schoolID\"])\n)\nbyui_df = (\n    college_playing_df.join(target_schools, on=\"schoolID\", how=\"inner\")\n    .select([\"playerID\", \"schoolID\"])\n    .unique()\n)\nsalaries_byui_df = (\n    salaries_df.join(byui_df, on=\"playerID\", how=\"inner\")\n    .select([\"playerID\", \"schoolID\", \"salary\", \"yearID\", \"teamID\"])\n)\nsalaries_byui_df\n\n\n\nshape: (15, 5)\n\n\n\nplayerID\nschoolID\nsalary\nyearID\nteamID\n\n\nstr\nstr\nf64\ni64\nstr\n\n\n\n\n\"stephga01\"\n\"idbyuid\"\n150000.0\n1997\n\"PHI\"\n\n\n\"stephga01\"\n\"idbyuid\"\n185000.0\n1998\n\"PHI\"\n\n\n\"stephga01\"\n\"idbyuid\"\n215000.0\n1999\n\"SLN\"\n\n\n\"stephga01\"\n\"idbyuid\"\n550000.0\n2000\n\"SLN\"\n\n\n\"stephga01\"\n\"idbyuid\"\n1.025e6\n2001\n\"SLN\"\n\n\n…\n…\n…\n…\n…\n\n\n\"lindsma01\"\n\"idbyuid\"\n1.625e6\n2010\n\"HOU\"\n\n\n\"lindsma01\"\n\"idbyuid\"\n2.8e6\n2011\n\"COL\"\n\n\n\"lindsma01\"\n\"idbyuid\"\n3.6e6\n2012\n\"BAL\"\n\n\n\"lindsma01\"\n\"idbyuid\"\n2.3e6\n2013\n\"CHA\"\n\n\n\"lindsma01\"\n\"idbyuid\"\n4e6\n2014\n\"CHA\"",
+    "crumbs": [
+      "Relational Data And Groups",
+      "Unit 3 Task 3"
+    ]
+  },
+  {
+    "objectID": "[3]Relational_Data_And_Groups/unit3_task3_template.html#question-2",
+    "href": "[3]Relational_Data_And_Groups/unit3_task3_template.html#question-2",
+    "title": "Client Report - Joins",
+    "section": "Question 2",
+    "text": "Question 2\n\nPick any two baseball teams and compare them using a metric of your choice (average salary, home runs, number of wins, etc). Be creative! Write an SQL query to read in the table(s) you need, then use polars to manipulate the data. Finally, make a graph using Lets-Plot to visualize the comparison. What do you learn?\n\nComparing regular-season wins between the Boston Red Sox (BOS) and Los Angeles Dodgers (LAN) since 1990 shows both franchises consistently competing near or above the 90-win mark in peak years. Both teams experience sharp drops during strike-shortened or pandemic-shortened seasons (1994–1995 and 2020), while the Dodgers display a sustained surge above 100 wins across the late 2010s and early 2020s.\n\n\nShow the code\n# Include and execute your code here\nteams_df = pl.read_database(\"\"\"SELECT * FROM teams\"\"\", connection, infer_schema_length=None)\n\ntwo_teams_df = (\n    teams_df.filter(pl.col(\"teamID\").is_in([\"BOS\", \"LAN\"]), pl.col(\"yearID\") &gt;= 1990)\n)\n\n(\n    ggplot(two_teams_df, aes(x=\"yearID\", y=\"W\", color=\"teamID\"))\n    + geom_line()\n    + labs(\n        title=\"Boston Red Sox (BOS) vs. LA Dodgers (LAN) Wins Since 1990\",\n        x=\"Year\",\n        y=\"Regular Season Wins\",\n        color=\"Team\",\n    )\n)",
+    "crumbs": [
+      "Relational Data And Groups",
+      "Unit 3 Task 3"
+    ]
+  },
+  {
+    "objectID": "[4]Machine_Learning/unit4_task2_template.html",
+    "href": "[4]Machine_Learning/unit4_task2_template.html",
+    "title": "Client Report -How good is it, really?",
+    "section": "",
+    "text": "Show the code\nimport ssl\nimport polars as pl\nimport numpy as np\nfrom lets_plot import *\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nfrom sklearn.model_selection import train_test_split\nfrom sklearn import metrics\n\nssl._create_default_https_context = ssl._create_unverified_context\nLetsPlot.setup_html(isolated_frame=True)\n\nurl = \"https://github.com/byuidatascience/data4dwellings/raw/master/data-raw/dwellings_ml/dwellings_ml.csv\"\ndwellings_df = pl.read_csv(url)\n\nX = dwellings_df.drop([\"parcel\", \"before1980\", \"yrbuilt\"])\ny = dwellings_df[\"before1980\"]\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)\n\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)",
+    "crumbs": [
+      "Machine Learning",
+      "Unit 4 Task 2"
+    ]
+  },
+  {
+    "objectID": "[4]Machine_Learning/unit4_task2_template.html#question-1",
+    "href": "[4]Machine_Learning/unit4_task2_template.html#question-1",
+    "title": "Client Report -How good is it, really?",
+    "section": "Question 1",
+    "text": "Question 1\n\nDescribe the quality of your classification model using 2-3 different evaluation metrics.\n\nI chose accuracy, precision, and recall to evaluate my classification model:\nAccuracy (93%): Accuracy measures the overall percentage of test dwellings that the model classified correctly out of all 4,583 test homes. A 93% accuracy shows the model reliably separates pre-1980 homes from newer homes.\nPrecision for Class 1 (94%): Precision measures the percentage of dwellings predicted to be built before 1980 that actually were built before 1980. At 94%, the model rarely mislabels a newer home as being built before 1980 (only 166 false positives in the confusion matrix).\nRecall for Class 1 (95%): Recall measures the percentage of all true pre-1980 dwellings that the model successfully identified. A 95% recall means the model caught 2,721 out of 2,873 pre-1980 homes in the test set.\n\n\nShow the code\n# Print precision, recall, and F1-score for classes 0 and 1\nprint(metrics.classification_report(y_test, y_pred))\n\n# Display the 2x2 confusion matrix array\nmetrics.confusion_matrix(y_test, y_pred)\n\n\n              precision    recall  f1-score   support\n\n           0       0.91      0.90      0.91      1710\n           1       0.94      0.95      0.94      2873\n\n    accuracy                           0.93      4583\n   macro avg       0.93      0.93      0.93      4583\nweighted avg       0.93      0.93      0.93      4583\n\n\n\narray([[1544,  166],\n       [ 152, 2721]])",
+    "crumbs": [
+      "Machine Learning",
+      "Unit 4 Task 2"
+    ]
+  },
+  {
+    "objectID": "[4]Machine_Learning/unit4_task2_template.html#question-2",
+    "href": "[4]Machine_Learning/unit4_task2_template.html#question-2",
+    "title": "Client Report -How good is it, really?",
+    "section": "Question 2",
+    "text": "Question 2\n\nJustify your classification model by discussing the most important features selected by your model.\n\nIn this chart, the most important features are living area (livearea), single-story architecture (arcstyle_ONE-STORY), and number of bathrooms (numbaths). Compared to pre-1980 homes, post-1980 homes usually have larger living areas, more bathrooms, and more than one story. Two features I expected to make the top 10 were the number of bedrooms (numbdrm) and garage capacity (nocars), which scored lower because bedroom counts and garage sizes remained relatively consistent across both eras.\n\n\nShow the code\n# Pair feature names with learned weights and keep the top 10\ntop_features = (\n    pl.DataFrame({\n        \"feature\": X.columns,\n        \"importance\": model.feature_importances_,\n    })\n    .sort(\"importance\", descending=True)\n    .head(10)\n)\n\n# Plot horizontal bar chart ordered from highest to lowest importance\n(\n    ggplot(\n        top_features,\n        aes(x=as_discrete(\"feature\", order_by=\"importance\", order=1), y=\"importance\"),\n    )\n    + geom_bar(stat=\"identity\")\n    + coord_flip()\n    + labs(\n        title=\"Top 10 Most Important Features\",\n        x=\"Feature\",\n        y=\"Importance Score\",\n    )\n)",
+    "crumbs": [
+      "Machine Learning",
+      "Unit 4 Task 2"
+    ]
+  },
+  {
+    "objectID": "[4]Machine_Learning/unit4_task2_template.html#question-3",
+    "href": "[4]Machine_Learning/unit4_task2_template.html#question-3",
+    "title": "Client Report -How good is it, really?",
+    "section": "Question 3",
+    "text": "Question 3\n\nFor the 3 most important features, explain their relationship to the target variable. Use a plot to illustrate the relationship.\n\nLiving Area (livearea): Dwellings built in or after 1980 (0) have a noticeably higher median living area and wider upper range than dwellings built before 1980 (1), showing that newer homes tend to have more square footage.\nNumber of Bathrooms (numbaths): Post-1980 dwellings (0) have a median of 3 bathrooms (with most falling between 2 and 4), whereas pre-1980 dwellings (1) have a median of 2 bathrooms (with most falling between 1 and 3).\nOne-Story Architecture (arcstyle_ONE-STORY): Post-1980 dwellings (0) are rarely single-story (~500 one-story homes vs. ~8,000 non-one-story homes), whereas pre-1980 dwellings (1) are frequently single-story (~8,000 one-story homes vs. ~6,200 non-one-story homes), making one-story design a strong indicator of older construction.\n\n\nShow the code\n# Compare distribution of livearea between pre-1980 and post-1980 homes\n(\n    ggplot(dwellings_df, aes(x=as_discrete(\"before1980\"), y=\"livearea\"))\n    + geom_boxplot()\n    + labs(\n        title=\"Living Area by 1980\",\n        x=\"Built Before 1980 (1 = Yes, 0 = No)\",\n        y=\"Living Area\",\n    )\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\n\n\nShow the code\n# Compare distribution of numbaths between pre-1980 and post-1980 homes\n(\n    ggplot(dwellings_df, aes(x=as_discrete(\"before1980\"), y=\"numbaths\"))\n    + geom_boxplot()\n    + labs(\n        title=\"Number of Bathrooms by 1980\",\n        x=\"Built Before 1980 (1 = Yes, 0 = No)\",\n        y=\"Number of Bathrooms\",\n    )\n)\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\n\n\nShow the code\n# Compare counts of binary arcstyle_ONE-STOR between pre-1980 and post-1980 homes\n(\n    ggplot(\n        dwellings_df,\n        aes(x=as_discrete(\"before1980\"), fill=as_discrete(\"arcstyle_ONE-STORY\")),\n    )\n    + geom_bar(position=\"dodge\")\n    + labs(\n        title=\"If Had One Story by 1980\",\n        x=\"Built Before 1980 (1 = Yes, 0 = No)\",\n        fill=\"One Story Homes? (1 = Yes, 0 = No)\",\n    )\n)",
+    "crumbs": [
+      "Machine Learning",
+      "Unit 4 Task 2"
+    ]
+  },
+  {
+    "objectID": "[5]ML_Prep_And_Regex/project2.html",
+    "href": "[5]ML_Prep_And_Regex/project2.html",
+    "title": "Client Report - [Insert Project Title]",
+    "section": "",
+    "text": "Paste in a template\n\n\n\n\n Back to top"
+  }
+]

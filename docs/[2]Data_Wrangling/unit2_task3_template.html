@@ -4249,28 +4249,24 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span class="menu-text">My Resume</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../cleansing.html"> 
-<span class="menu-text">Data Cleansing</span></a>
+    <a class="nav-link" href="../graphing.html"> 
+<span class="menu-text">Graphing Names</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../exploration.html"> 
-<span class="menu-text">Data Exploration</span></a>
+    <a class="nav-link" href="../data_wrangling.html"> 
+<span class="menu-text">Data Wrangling</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../story_telling.html"> 
-<span class="menu-text">Story Telling</span></a>
+<span class="menu-text">Relational Data And Groups</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../ml.html"> 
 <span class="menu-text">Machine Learning</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../full_stack.html"> 
-<span class="menu-text">Full Stack</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../competition.html"> 
-<span class="menu-text">Competitions</span></a>
+<span class="menu-text">ML Prep And Regex</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -4325,7 +4321,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-3" id="toc-question-3">Question 3</a></li>
   </ul>
 </nav>
-<div id="d6308f80" class="cell" data-execution_count="1">
+<div id="70847c5c" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ssl</span>
@@ -4350,7 +4346,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <li><strong>Convert values to missing</strong> Start with a fresh copy of the flights dataset by reading it in from the link provided above (as opposed to starting with the dataset you ended with in the last assignment). Identify data values that are problematic, non-sense or impossible and change them to be missing. In your report include one record example (one row) from your clean data, in the raw JSON format. Your example should display at least one missing value so that we can verify it was done correctly. (Note: JSON will convert NaN’s to null). Describe your process for finding values that needed to be changed, and how you changed them.</li>
 </ol>
 <p>To identify problematic values, the dataset columns were inspected for invalid entries such as sentinel flags or inconsistent data types. The column num_of_delays_carrier was imported as a string due to the presence of “1500+”, and num_of_delays_late_aircraft contained -999, which is an impossible negative flight count. Using pl.when().then(None).otherwise(), these sentinel values were converted to real null values and the columns were cast to pl.Float64. The printed JSON snippet confirms that missing values serialize properly as null.</p>
-<div id="43f164ae" class="cell" data-execution_count="2">
+<div id="5f75e728" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4388,7 +4384,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <ol start="2" type="1">
 <li><strong>Filling in missing data</strong> For all the “minutes_delayed” columns, fill in any missing values with the median of that column. For the “num_of” columns, fill in missing values with that column’s mean.</li>
 </ol>
-<div id="caa99058" class="cell" data-execution_count="3">
+<div id="894f83b9" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4428,7 +4424,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </ol>
 <p>The distribution of carrier delays is unimodal and strongly right-skewed. The vast majority of monthly records cluster at lower delay counts (under 1,000 flights), after which the frequency steadily decreases, forming a long right tail with an extreme high-delay outlier.</p>
 <p>The distribution of NAS delayed minutes is also heavily right-skewed. It exhibits a sharp, steep peak near the lower bound followed by rapid decay, with the bulk of records falling under 200,000 minutes and a sparse tail extending outward due to rare, high-delay events.</p>
-<div id="1d0033fd" class="cell" data-execution_count="4">
+<div id="d1ef3390" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4480,7 +4476,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="1d47f4"></div>
+          <div id="Hqhf9u"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4505,7 +4501,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("1d47f4");
+   const containerDiv = document.getElementById("Hqhf9u");
    let fig = null;
    
    function renderPlot() {
@@ -4652,7 +4648,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="CQXFSV"></div>
+          <div id="nGTIm7"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4677,7 +4673,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("CQXFSV");
+   const containerDiv = document.getElementById("nGTIm7");
    let fig = null;
    
    function renderPlot() {

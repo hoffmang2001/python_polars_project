@@ -31,8 +31,6 @@ website:
         file: story_telling.qmd
       - text: "Machine Learning"
         file: ml.qmd
-      - text: "Full Stack"
-        file: full_stack.qmd
       - text: "ML Prep And Regex"
         file: competition.qmd
 
@@ -91,17 +89,6 @@ website:
         - text: "---"
         - text: "Unit 4 Task 2"
           file: "[4]Machine_Learning/unit4_task2_template.qmd"
-        - text: "---"
-
-    - title: "Full Stack"
-      style: "docked"
-      background: light
-      contents:
-        - text: "Full Stack"
-          file: full_stack.qmd
-        - text: "---"
-        - text: "Project 1"
-          file: Full_Stack/project1.qmd
         - text: "---"
 
     - title: "ML Prep And Regex"
