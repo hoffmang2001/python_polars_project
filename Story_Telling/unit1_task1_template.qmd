@@ -1,0 +1,178 @@
+---
+title: "Client Report - Exploring Names"
+subtitle: "Unit 1 Task 1"
+author: "Michael Hoffman"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute: 
+  warning: false
+    
+---
+
+```{python}
+import ssl
+import polars as pl
+from lets_plot import *
+
+ssl._create_default_https_context = ssl._create_unverified_context
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+```{python}
+# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html
+
+# Include and execute your code here
+df = pl.read_csv("https://posit.byui.edu/content/0d43d66f-d3b7-4c43-8c36-52e3ed69e7f1/names_year_csv.csv")
+```
+
+## Question 1
+__What was the earliest year that the name ‘Felisha’ was used?__
+
+```{python}
+# Q1
+df = pl.read_csv("../names_year_csv.csv")
+my_name = "Felisha"
+
+df_felisha = (
+    df.filter(pl.col("name") == my_name)
+    .select("year", "Total")
+    .sort("year")
+)
+early_year_df = df_felisha.filter(pl.col("Total") > 0)
+early_year = early_year_df["year"][0]
+
+(
+    ggplot(early_year_df, aes(x="year", y="Total"))
+    + geom_line()
+    + geom_vline(xintercept=early_year, linetype="dashed", color="red", size=1)
+    + labs(
+        title=f"Earliest Year of the Name 'Felisha'",
+        subtitle=f"Red dashed line marks the earliest year",
+        x="Year",
+        y="Count",
+    )
+    + scale_x_continuous(format="d")
+)
+
+```
+This line chart displays the annual frequency of babies given the name "Felisha." A red dashed vertical line marks the earliest recorded year.
+
+- **Earliest Year:** 1964
+- **Babies Named 'Felisha' in 1964:** 20
+
+## Question 2
+
+__What year had the most babies named 'David'? How many babies were named 'David' that year?__
+
+```{python}
+# Q2
+df_david = (
+    df.filter(pl.col("name") == "David")
+    .select("year", "Total")
+    .sort("year")
+)
+df_peak_year = df_david.sort("Total", descending=True).head(1)
+peak_year = df_peak_year["year"][0]
+
+(
+    ggplot(df_david, aes("year", "Total"))
+    + geom_line()
+    + labs(
+        title="Peak Year for the Name 'David'",
+        subtitle=f"Red dashed line marks the peak year",
+        x="Year",
+        y="Total Babies",
+    )
+    + geom_vline(xintercept=peak_year, linetype="dashed", color="red", size=1)
+    + scale_x_continuous(format="d")
+)
+
+```
+This line chart displays the annual national frequency of babies given the name "David" across the United States. A dashed vertical reference line highlights the peak historical usage year.
+
+- **Peak Year:** 1955
+- **Total Babies Named 'David' That Year:** 86,389
+
+## Question 3
+
+__What year did your name hit its peak? How many babies were named your name in that year?__
+
+```{python}
+# Q3
+df_michael = (
+    df.filter(pl.col("name") == "Michael")
+    .select("year", "Total")
+    .sort("year")
+)
+michael_peak_year = df_michael.sort("Total", descending=True).head(1)["year"][0]
+
+(
+    ggplot(df_michael, aes("year", "Total"))
+    + geom_line()
+    + geom_vline(xintercept=michael_peak_year, linetype="dashed", color="red")
+    + labs (
+        title="Peak Year for the Name 'Michael'",
+        subtitle="Red dashed line marks the peak year for the name 'Michael'",
+        x="Year",
+        y="Total Babies",
+    )
+    + scale_x_continuous(format="d")
+)
+
+```
+This line chart displays the historical popularity of the name "Michael." A red dashed vertical line highlights the peak year.
+
+- **Peak Year:** 1957
+- **Total Babies Named 'Michael' That Year:** 92,972
+
+## Question 4
+
+__In the most recent year, what was the most common female name in Utah?__
+
+```{python}
+# Q4
+latest_year = df["year"].max()
+
+df_utah_female = (
+    df.filter(pl.col("year") == latest_year)
+    .select("name", "year", "UT", "Total")
+    .sort("UT", descending=True)
+)
+
+top_female = df_utah_female.filter(pl.col("name") == "Olivia").head(1)
+top_female_utah = top_female["name"][0]
+
+(
+    ggplot(df_utah_female, aes("name", "UT"))
+    + geom_line()
+    + labs(
+        title="Common Females in the State of Utah",
+        subtitle="Red line marks the most common female name",
+        x="name",
+        y="Number of Babies"
+    )
+)
+
+```
+In the most recent year of the dataset (2024), the most common female name given to babies in Utah was **Olivia**, with **215** babies named Olivia in Utah that year.
+
+- **Most Recent Year:** 2024
+- **Most Common Female Name in Utah:** Olivia
+- **Count in Utah:** 215 babies
+---

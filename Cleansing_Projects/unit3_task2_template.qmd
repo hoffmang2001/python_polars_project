@@ -1,0 +1,138 @@
+---
+title: "Client Report - Baseball Database SQL Query"
+subtitle: "Unit 3 Task 2"
+author: "Michael Hoffman"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute: 
+  warning: false
+---
+
+```{python}
+import polars as pl
+from pathlib import Path
+import numpy as np
+import sqlite3
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+
+# Learn more about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html
+
+db_name = "lahmansbaseballdb.sqlite"
+
+# Check current directory, parent directory (unit3), and project root
+possible_paths = [
+    Path.cwd() / db_name,
+    Path.cwd().parent / db_name,
+    Path.cwd().parent.parent / db_name,
+    *Path.cwd().parent.rglob(db_name),
+]
+
+# Select the first matching file that is not empty
+sqlite_file = next(
+    (p for p in possible_paths if p.is_file() and p.stat().st_size > 1024), None
+)
+
+if sqlite_file is None:
+    raise FileNotFoundError(
+        f"Could not locate a non-empty '{db_name}'. Check file location."
+    )
+
+print(f"Connecting to database at: {sqlite_file.resolve()}")
+
+connection = sqlite3.connect(
+    f"file:{sqlite_file.resolve().as_posix()}?mode=ro", uri=True
+)
+```
+
+## Question 1
+
+__Write an SQL query that provides playerID, yearID, and batting average for players with at least 1 at bat that year. Sort the table from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.__
+
+With a threshold of at least 1 at-bat, the top 5 records all exhibit a perfect batting average of 1.000 (100%). This reflects extreme sample-size sensitivity, capturing players who went 1-for-1 during a single season stint. Ties at 1.000 are ordered alphabetically by playerID.
+
+```{python}
+# Include and execute your code here
+
+# The code below can serve as a template for all the rest of your queries. It is just missing the
+# SQL code. Put your SQL query in between the triple quotation marks to create the query. The records will be stored in 'results', which is a polars data frame
+
+query = """
+SELECT
+    playerID,
+    yearID,
+    SUM(H) * 1.0 / SUM(AB) AS batting_avg
+FROM batting
+GROUP BY playerID, yearID
+HAVING SUM(AB) >= 1
+ORDER BY batting_avg DESC, playerID ASC
+LIMIT 5
+"""
+
+results = pl.read_database(query, connection)
+results
+```
+## Question 2
+
+__Use the same query as above, but only include players with at least 10 at bats that year. Print the top 5 results.__  
+
+Increasing the threshold to at least 10 at-bats eliminates single at-bat anomalies while still highlighting short-season peaks and pinch-hitting specialists. The top results include high-efficiency performances such as small-sample seasons where players hit well above standard league averages, ordered from highest average down to lowest.
+
+```{python}
+# Include and execute your code here
+query2 = """
+SELECT
+    playerID,
+    yearID,
+    SUM(H) * 1.0 / SUM(AB) AS batting_avg
+FROM batting
+GROUP BY playerID, yearID
+HAVING SUM(AB) >= 10
+ORDER BY batting_avg DESC, playerID ASC --
+LIMIT 5 -- .head(5)
+"""
+
+results2 = pl.read_database(query2, connection)
+results2
+```
+
+## Question 3
+
+__Now modify the SQL query to calculate the batting average for players over their entire careers (all years combined). Only include players with at least 100 at bats over their entire career, and print the top 5 results.__
+
+Aggregating all seasons across a player's career with a 100 at-bat minimum stabilizes the metric against single-season flukes. The resulting top 5 table features historically elite career hitters, led by 19th-century star Ross Barnes (barnero01) and Hall of Famer Ty Cobb (cobbty01), reflecting sustained hitting consistency over large sample sizes.
+
+```{python}
+# Include and execute your code here
+query3 = """
+SELECT
+    playerID,
+    SUM(H) * 1.0 / SUM(AB) AS batting_avg
+FROM batting
+GROUP BY playerID
+HAVING SUM(AB) >= 100
+ORDER BY batting_avg DESC, playerID ASC --
+LIMIT 5 -- .head(5)
+"""
+results3 = pl.read_database(query3, connection)
+
+connection.close()
+results3
+```

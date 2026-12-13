@@ -1,0 +1,123 @@
+---
+title: "Client Report - Famous Names"
+subtitle: "Unit 1 Task 3"
+author: "Michael Hoffman"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute: 
+  warning: false
+    
+---
+
+```{python}
+import ssl
+import polars as pl
+from lets_plot import *
+import polars.selectors as cs
+
+ssl._create_default_https_context = ssl._create_unverified_context
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+```{python}
+# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html
+
+# Include and execute your code here
+df = pl.read_csv("https://posit.byui.edu/content/0d43d66f-d3b7-4c43-8c36-52e3ed69e7f1/names_year_csv.csv")
+```
+
+## Question 1
+
+<!-- Make sure at least one of your charts includes reference marks!! -->
+
+1. __Make a new column that represents the total number of babies with your name for only those states in which you have lived. (If you have only ever lived in one state, pick at least one other state so you get practice summing across columns). Make a graph displaying that total for your name over time.__
+
+```{python}
+# Q1
+df_states = (
+    df.filter(pl.col("name") == "Michael")
+    .with_columns(
+        (pl.col("UT") +
+         pl.col("ID") +
+         pl.col("AZ"))
+        .alias("idaho_utah_arizona_total")
+    )
+)
+(
+    ggplot(df_states, aes(x="year", y="idaho_utah_arizona_total"))
+    + geom_line()
+    + scale_x_continuous(format="d")
+    + geom_vline(xintercept=2005, linetype="dashed", color="red")
+    + labs(
+        title="Total 'Michael' Births in ID, UT, and AZ",
+        x="Year",
+        y="Total Births"
+    )
+)
+```
+The chart displays the historical trend of babies named Michael born in Utah, Idaho, and Arizona combined. The name saw a steep increase starting in the late 1930s, peaking nationally and regionally in the late 20th century before experiencing a steady decline heading into my birth year (2005) and the modern era.
+
+## Question 2
+
+2. __Let's look at a name that is special for members of the church: Brigham. For each year, calculate what proportion of babies named Brigham were born in Idaho and Utah? Make a graph displaying the proportion over time.__
+
+```{python}
+# Q2
+df_brigham = (
+    df.filter(pl.col("name") == "Brigham")
+    .with_columns(
+        ((pl.col("UT") + pl.col("ID")) / pl.col("Total"))
+        .alias("utah_idaho_proportion"))
+)
+
+(
+    ggplot(df_brigham, aes(x="year", y="utah_idaho_proportion"))
+    + geom_line()
+    + scale_x_continuous(format="d")
+    + geom_vline(xintercept=1977, linetype="dashed", color="darkgreen")
+    + labs(
+        title="Proportion of Total Babies Named 'Brigham' in Utah and Idaho",
+        x="Year",
+        y="Proportion of Total Births"
+    )
+)
+
+```
+The graph shows the proportion of all babies named Brigham in the United States who were born specifically in Utah and Idaho. The concentration in these two states remains notably high across the entire timeline, frequently accounting for over 50% to 70% of all babies given the name nationwide in a given year.
+
+## Question 3
+
+3. __Consider doing some data validation. For the name David, calculate a sum of all 50 states and District of Columbia for each year. Now compare that total to the value in the 'Total' column. In which years, if any, do they not agree?__
+
+To validate the dataset for the name David, the data was first filtered to rows where name == "David". Next, a new column named total_of_all_regions was created using a horizontal sum across all numeric state and District of Columbia columns (excluding year and Total). Finally, the dataframe was filtered to return only rows where total_of_all_regions did not equal Total, selecting year, total_of_all_regions, and Total.   Results: The resulting table returns 0 rows (shape: (0, 3)), confirming there are no years where the values disagree. Across every recorded year in the dataset, the sum of all 50 states and D.C. matches the Total column exactly.
+
+```{python}
+# Q3
+df_david = (
+    df.filter(pl.col("name") == "David")
+    .with_columns(
+        pl.sum_horizontal(
+            (cs.numeric() - cs.by_name("year", "Total")))
+        .alias("total_of_all_regions"))
+    .filter(pl.col("total_of_all_regions") != pl.col("Total"))
+    .select("year", "total_of_all_regions", "Total")
+)
+
+df_david
+```

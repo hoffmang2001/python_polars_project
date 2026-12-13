@@ -1,0 +1,103 @@
+---
+title: "Client Report - Can You Predict That?"
+subtitle: "Unit 4 Task 1"
+author: "Michael Hoffman"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute: 
+  warning: false
+    
+---
+
+```{python}
+import ssl
+import polars as pl
+import numpy as np
+from lets_plot import *
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+
+ssl._create_default_https_context = ssl._create_unverified_context
+LetsPlot.setup_html(isolated_frame=True)
+
+url = "https://github.com/byuidatascience/data4dwellings/raw/master/data-raw/dwellings_ml/dwellings_ml.csv"
+dwellings_df = pl.read_csv(url)
+
+dwellings_df.drop("parcel").corr().select(["before1980"]).with_columns(
+    pl.Series("feature", dwellings_df.drop("parcel").columns)
+).sort("before1980")
+```
+
+## Question 1
+
+1. __Take time to get to know your data.__ Based on some initial exploration, identify 3 variables in the dataset you think will have strong predictive ability for determining if a house was built before 1980. Explain/justify the reasoning behind your guesses (for example with plots).
+
+I would personally choose the following three variables to predict if a house was built before 1980:
+
+1. numbaths - I would expect that houses built before 1980 would have fewer bathrooms than houses built after 1980. This is because the average number of bathrooms in homes has increased over time, with modern homes often having multiple bathrooms to accommodate larger families and more amenities.
+
+2. livearea - I would expect that houses built before 1980 would have smaller living areas than houses built after 1980. This is because modern homes tend to be larger, with more square footage to accommodate larger families and more amenities.
+
+3. stories - I would expect that houses built before 1980 would have fewer stories than houses built after 1980. This is because modern homes tend to be larger and more complex, with multiple stories to accommodate larger families and more amenities.
+
+```{python}
+(
+    ggplot(dwellings_df, aes(x=as_discrete("before1980"), y="numbaths"))
+    + geom_boxplot()
+)
+```
+
+```{python}
+(
+    ggplot(dwellings_df, aes(x=as_discrete("before1980"), y="livearea"))
+    + geom_boxplot()
+)
+```
+
+```{python}
+(
+    ggplot(dwellings_df, aes(x=as_discrete("before1980"), y="stories"))
+    + geom_boxplot()
+)
+```
+
+## Question 2
+
+2. __Build a classification model labeling houses as being built “before 1980” or “during or after 1980”.__ Your goal is to reach or exceed 90% accuracy. Report your final model choice and any other model parameters you may have tweaked (train-test split ratio, tuning parameters, etc).
+
+I used the RandomForestClassifier from sklearn with 100 trees (n_estimators=100) to build my classification model because it resists overfitting and handles many features well. I split the data 80/20 (test_size=0.2, random_state=42) into training and testing sets, achieving a final test accuracy of 93.1%, which exceeds the 91% target.
+
+```{python}
+# Don't forget, you need another import statement to import the desired ML model from sklearn
+X = dwellings_df.drop(["parcel", "before1980", "yrbuilt"])
+y = dwellings_df["before1980"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = RandomForestClassifier(random_state=42)
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+metrics.accuracy_score(y_test, y_pred)
+```
+

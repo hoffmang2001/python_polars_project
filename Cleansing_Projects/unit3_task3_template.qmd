@@ -1,0 +1,125 @@
+---
+title: "Client Report - Joins"
+subtitle: "Unit 3 Task 3"
+author: "Michael Hoffman"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute: 
+  warning: false
+---
+
+```{python}
+import ssl
+import polars as pl
+import numpy as np
+from pathlib import Path
+import sqlite3
+from lets_plot import *
+
+ssl._create_default_https_context = ssl._create_unverified_context
+LetsPlot.setup_html(isolated_frame=True)
+
+db_name = "lahmansbaseballdb.sqlite"
+
+possible_paths = [
+    Path.cwd() / db_name,
+    Path.cwd().parent / db_name,
+    Path.cwd().parent.parent / db_name,
+    *Path.cwd().parent.rglob(db_name),
+]
+
+# Select the first matching file that is not empty
+sqlite_file = next(
+    (p for p in possible_paths if p.is_file() and p.stat().st_size > 1024), None
+)
+
+if sqlite_file is None:
+    raise FileNotFoundError(
+        f"Could not locate a non-empty '{db_name}'. Check file location."
+    )
+
+connection = sqlite3.connect(
+    f"file:{sqlite_file.resolve().as_posix()}?mode=ro", uri=True
+)
+```
+
+## Question 1
+
+__Write an SQL query that pulls in the the salaries table and the collegeplaying table (and any other tables you might need) and store them in polars dataframes. In Python Polars, combine the dataframes to create a list of baseball players who attended BYU-Idaho. The new table should contain five columns: playerID, schoolID, salary, yearID and teamID associated with each salary.__
+
+Joining the schools, collegeplaying, and salaries tables identifies two former BYU-Idaho (idbyuid) athletes who recorded MLB salaries: Garrett Stephenson (stephga01) and Matt Lindstrom (lindsma01), totaling 15 season-salary records between 1997 and 2014. Salaries range from $150,000 early in Stephenson's career to a peak of $4,000,000 for Lindstrom in 2014.
+
+```{python}
+# Include and execute your code here
+salaries_df = pl.read_database("""SELECT * FROM salaries""", connection)
+college_playing_df = pl.read_database("""SELECT * FROM collegeplaying""", connection)
+schools_df = pl.read_database("SELECT * FROM schools", connection)
+
+schools_df.filter(
+    pl.col("city").str.contains("Rexburg")
+    | pl.col("name_full").str.contains("Ricks|Brigham")
+)
+target_schools = (
+    schools_df.filter(
+        pl.col("name_full").str.contains("Brigham Young University-Idaho|Ricks")
+    )
+    .select(["schoolID"])
+)
+byui_df = (
+    college_playing_df.join(target_schools, on="schoolID", how="inner")
+    .select(["playerID", "schoolID"])
+    .unique()
+)
+salaries_byui_df = (
+    salaries_df.join(byui_df, on="playerID", how="inner")
+    .select(["playerID", "schoolID", "salary", "yearID", "teamID"])
+)
+salaries_byui_df
+
+```
+
+
+## Question 2
+
+1. Pick any two baseball teams and compare them using a metric of your choice (average salary, home runs, number of wins, etc). Be creative! Write an SQL query to read in the table(s) you need, then use polars to manipulate the data. Finally, make a graph using Lets-Plot to visualize the comparison. What do you learn?
+
+Comparing regular-season wins between the Boston Red Sox (BOS) and Los Angeles Dodgers (LAN) since 1990 shows both franchises consistently competing near or above the 90-win mark in peak years. Both teams experience sharp drops during strike-shortened or pandemic-shortened seasons (1994–1995 and 2020), while the Dodgers display a sustained surge above 100 wins across the late 2010s and early 2020s.
+
+```{python}
+# Include and execute your code here
+teams_df = pl.read_database("""SELECT * FROM teams""", connection, infer_schema_length=None)
+
+two_teams_df = (
+    teams_df.filter(pl.col("teamID").is_in(["BOS", "LAN"]), pl.col("yearID") >= 1990)
+)
+
+(
+    ggplot(two_teams_df, aes(x="yearID", y="W", color="teamID"))
+    + geom_line()
+    + labs(
+        title="Boston Red Sox (BOS) vs. LA Dodgers (LAN) Wins Since 1990",
+        x="Year",
+        y="Regular Season Wins",
+        color="Team",
+    )
+)
+
+```
+
+
