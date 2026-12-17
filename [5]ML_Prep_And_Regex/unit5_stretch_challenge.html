@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="[STUDENT NAME]">
+<meta name="author" content="Michael Hoffman">
 
-<title>Client Report - [Insert Project Title] – Michael Hoffman - Data Science Portfolio</title>
+<title>Client Report - Can You Validate Me? – Michael Hoffman - Data Science Portfolio</title>
 <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -23,6 +23,41 @@ ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -4229,8 +4264,8 @@ vertical-align: -.125em;
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-page">
-      <h1 class="title">Client Report - [Insert Project Title]</h1>
-            <p class="subtitle lead">Course DS 250</p>
+      <div class="quarto-title-block"><div><h1 class="title">Client Report - Can You Validate Me?</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> See code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li></ul></div></div>
+            <p class="subtitle lead">Unit 5 Stretch Challenge</p>
                       </div>
   </div>
     
@@ -4240,7 +4275,7 @@ vertical-align: -.125em;
       <div>
       <div class="quarto-title-meta-heading">Author</div>
       <div class="quarto-title-meta-contents">
-               <p>[STUDENT NAME] </p>
+               <p>Michael Hoffman </p>
             </div>
     </div>
       
@@ -4265,11 +4300,176 @@ vertical-align: -.125em;
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#paste-in-a-template" id="toc-paste-in-a-template">Paste in a template</a></li>
+  <li><a href="#chart-1-validation" id="toc-chart-1-validation">Chart 1 Validation</a></li>
+  <li><a href="#chart-2-validation" id="toc-chart-2-validation">Chart 2 Validation</a></li>
   </ul>
 </nav>
-<section id="paste-in-a-template" class="level3">
-<h3 class="anchored" data-anchor-id="paste-in-a-template">Paste in a template</h3>
+<div id="734257de" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ssl</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> lets_plot <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars.selectors <span class="im">as</span> cs</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>ssl._create_default_https_context <span class="op">=</span> ssl._create_unverified_context</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>host <span class="op">=</span> <span class="st">&quot;byuidatascience.github.io&quot;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> <span class="st">&quot;/DS250-Course-Polars/Data/StarWars_with_emails.csv&quot;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>data_url <span class="op">=</span> <span class="ss">f&quot;https://</span><span class="sc">{</span>host<span class="sc">}{</span>path<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Row 10 has the main survey sub-questions; row 11 has response/answer options</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>questions_row <span class="op">=</span> pl.read_csv(</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    data_url, skip_rows<span class="op">=</span><span class="dv">10</span>, n_rows<span class="op">=</span><span class="dv">1</span>, has_header<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">&quot;utf8-lossy&quot;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>).row(<span class="dv">0</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>answers_row <span class="op">=</span> pl.read_csv(</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    data_url, skip_rows<span class="op">=</span><span class="dv">11</span>, n_rows<span class="op">=</span><span class="dv">1</span>, has_header<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">&quot;utf8-lossy&quot;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>).row(<span class="dv">0</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Build unique, clean column names from the two header rows</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>clean_cols <span class="op">=</span> []</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>seen_names <span class="op">=</span> {}</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>last_q <span class="op">=</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> idx, (q_val, a_val) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(questions_row, answers_row)):</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    q_clean <span class="op">=</span> <span class="st">&quot;&quot;</span> <span class="cf">if</span> q_val <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="bu">str</span>(q_val).strip()</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    a_clean <span class="op">=</span> <span class="st">&quot;&quot;</span> <span class="cf">if</span> a_val <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="bu">str</span>(a_val).strip()</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> q_clean <span class="kw">and</span> <span class="kw">not</span> q_clean.startswith(<span class="st">&quot;Response&quot;</span>):</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        last_q <span class="op">=</span> q_clean</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    base_name <span class="op">=</span> <span class="ss">f&quot;</span><span class="sc">{</span>last_q<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>a_clean<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">if</span> (last_q <span class="kw">and</span> a_clean <span class="kw">and</span> a_clean <span class="op">!=</span> last_q) <span class="cf">else</span> (last_q <span class="kw">or</span> a_clean <span class="kw">or</span> <span class="ss">f&quot;col_</span><span class="sc">{</span>idx<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    col_slug <span class="op">=</span> (</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        base_name.lower()</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        .replace(<span class="st">&quot;</span><span class="ch">\ufffd</span><span class="st">&quot;</span>, <span class="st">&quot;&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        .replace(<span class="st">&quot;?&quot;</span>, <span class="st">&quot;&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        .replace(<span class="st">&quot;&#39;&quot;</span>, <span class="st">&quot;&quot;</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        .replace(<span class="st">&#39;&quot;&#39;</span>, <span class="st">&quot;&quot;</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        .replace(<span class="st">&quot;/&quot;</span>, <span class="st">&quot;_&quot;</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        .replace(<span class="st">&quot;-&quot;</span>, <span class="st">&quot;_&quot;</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    col_slug <span class="op">=</span> <span class="st">&quot;_&quot;</span>.join(col_slug.split())</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="st">&quot;__&quot;</span> <span class="kw">in</span> col_slug:</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>        col_slug <span class="op">=</span> col_slug.replace(<span class="st">&quot;__&quot;</span>, <span class="st">&quot;_&quot;</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    col_slug <span class="op">=</span> col_slug.strip(<span class="st">&quot;_&quot;</span>) <span class="kw">or</span> <span class="ss">f&quot;col_</span><span class="sc">{</span>idx<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> seen_names.get(col_slug, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    seen_names[col_slug] <span class="op">=</span> count</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    clean_cols.append(col_slug <span class="cf">if</span> count <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> <span class="ss">f&quot;</span><span class="sc">{</span>col_slug<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>count<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="co"># Read survey rows starting after the two-row header (row 12 onward)</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>sw_df <span class="op">=</span> pl.read_csv(</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    data_url,</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    skip_rows<span class="op">=</span><span class="dv">12</span>,</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    has_header<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    new_columns<span class="op">=</span>clean_cols,</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    encoding<span class="op">=</span><span class="st">&quot;utf8-lossy&quot;</span>,</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="chart-1-validation" class="level2">
+<h2 class="anchored" data-anchor-id="chart-1-validation">Chart 1 Validation</h2>
+<p>Unpivoting wide response columns into long format lets you compute exact respondent shares per category so you can compare the plotted percentages directly against the article’s first visual. Check that the category ordering, labels, and share values match what the article reports.</p>
+<div id="2c1eb009" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify columns matching a prefix (e.g., &#39;seen_&#39; or &#39;fav_&#39;) and unpivot into long format</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>seen_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> sw_df.columns <span class="cf">if</span> c.startswith(<span class="st">&quot;seen_&quot;</span>)]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> seen_cols:</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    seen_long <span class="op">=</span> (</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        sw_df.with_row_index(<span class="st">&quot;respondent_id&quot;</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        .unpivot(</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>            index<span class="op">=</span><span class="st">&quot;respondent_id&quot;</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>            on<span class="op">=</span>seen_cols,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>            variable_name<span class="op">=</span><span class="st">&quot;film_option&quot;</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>            value_name<span class="op">=</span><span class="st">&quot;response&quot;</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">filter</span>(pl.col(<span class="st">&quot;response&quot;</span>).is_not_null())</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        .with_columns(</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>            pl.when(pl.col(<span class="st">&quot;response&quot;</span>).cast(pl.Utf8).<span class="bu">str</span>.to_lowercase().<span class="bu">str</span>.contains(<span class="st">&quot;no&quot;</span>))</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>            .then(pl.lit(<span class="st">&quot;No&quot;</span>))</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>            .otherwise(pl.lit(<span class="st">&quot;Yes&quot;</span>))</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>            .alias(<span class="st">&quot;watched_flag&quot;</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    seen_summary <span class="op">=</span> (</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        seen_long.group_by([<span class="st">&quot;film_option&quot;</span>, <span class="st">&quot;watched_flag&quot;</span>])</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        .agg(pl.<span class="bu">len</span>().alias(<span class="st">&quot;n&quot;</span>))</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        .with_columns(</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>            (pl.col(<span class="st">&quot;n&quot;</span>) <span class="op">/</span> pl.col(<span class="st">&quot;n&quot;</span>).<span class="bu">sum</span>().over(<span class="st">&quot;film_option&quot;</span>)).alias(<span class="st">&quot;share&quot;</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">filter</span>(pl.col(<span class="st">&quot;watched_flag&quot;</span>) <span class="op">==</span> <span class="st">&quot;Yes&quot;</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        .sort(<span class="st">&quot;share&quot;</span>, descending<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    (</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        ggplot(seen_summary, aes(x<span class="op">=</span><span class="st">&quot;share&quot;</span>, y<span class="op">=</span><span class="st">&quot;film_option&quot;</span>))</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> geom_bar(stat<span class="op">=</span><span class="st">&quot;identity&quot;</span>, fill<span class="op">=</span><span class="st">&quot;#1f77b4&quot;</span>)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> labs(</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>            title<span class="op">=</span><span class="st">&quot;Share of Respondents Who Have Seen Each Star Wars Film&quot;</span>,</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>            subtitle<span class="op">=</span><span class="st">&quot;Validated from StarWars_with_emails.csv&quot;</span>,</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>            x<span class="op">=</span><span class="st">&quot;Share of Respondents&quot;</span>,</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>            y<span class="op">=</span><span class="st">&quot;Film&quot;</span>,</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> theme_minimal()</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    ).show()</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Available columns:&quot;</span>, sw_df.columns[:<span class="dv">15</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Available columns: [&#39;respondentid&#39;, &#39;email&#39;, &#39;have_you_seen_any_of_the_6_films_in_the_star_wars_franchise_response&#39;, &#39;do_you_consider_yourself_to_be_a_fan_of_the_star_wars_film_franchise_response&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_i_the_phantom_menace&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_ii_attack_of_the_clones&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_iii_revenge_of_the_sith&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_iv_a_new_hope&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_v_the_empire_strikes_back&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_vi_return_of_the_jedi&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_i_the_phantom_menace&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_ii_attack_of_the_clones&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_iii_revenge_of_the_sith&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_iv_a_new_hope&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_v_the_empire_strikes_back&#39;]</code></pre>
+</div>
+</div>
+</section>
+<section id="chart-2-validation" class="level2">
+<h2 class="anchored" data-anchor-id="chart-2-validation">Chart 2 Validation</h2>
+<p>A second unpivoted summary grouped by a demographic column (such as gender or age) lets you verify whether subgroup differences in the dataset line up with the article’s second chart[cite: 21]. Adjust <code>demo_col</code> below to match the exact demographic column name printed above if needed.</p>
+<div id="78042c82" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>demo_candidates <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> sw_df.columns <span class="cf">if</span> <span class="st">&quot;gender&quot;</span> <span class="kw">in</span> c <span class="kw">or</span> <span class="st">&quot;age&quot;</span> <span class="kw">in</span> c]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>demo_col <span class="op">=</span> demo_candidates[<span class="dv">0</span>] <span class="cf">if</span> demo_candidates <span class="cf">else</span> sw_df.columns[<span class="dv">1</span>]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>rank_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> sw_df.columns <span class="cf">if</span> c.startswith(<span class="st">&quot;rank_&quot;</span>)]</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> rank_cols:</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    rank_long <span class="op">=</span> (</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        sw_df.with_row_index(<span class="st">&quot;respondent_id&quot;</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        .select([<span class="st">&quot;respondent_id&quot;</span>, demo_col, <span class="op">*</span>rank_cols])</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        .unpivot(</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>            index<span class="op">=</span>[<span class="st">&quot;respondent_id&quot;</span>, demo_col],</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            on<span class="op">=</span>rank_cols,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            variable_name<span class="op">=</span><span class="st">&quot;film_rank_col&quot;</span>,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            value_name<span class="op">=</span><span class="st">&quot;rank_val&quot;</span>,</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">filter</span>(pl.col(demo_col).is_not_null() <span class="op">&amp;</span> pl.col(<span class="st">&quot;rank_val&quot;</span>).is_not_null())</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;rank_val&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).alias(<span class="st">&quot;rank_num&quot;</span>))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        .<span class="bu">filter</span>(pl.col(<span class="st">&quot;rank_num&quot;</span>).is_not_null())</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        .group_by([demo_col, <span class="st">&quot;film_rank_col&quot;</span>])</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        .agg(pl.col(<span class="st">&quot;rank_num&quot;</span>).mean().alias(<span class="st">&quot;avg_rank&quot;</span>))</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    (</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        ggplot(rank_long, aes(x<span class="op">=</span><span class="st">&quot;film_rank_col&quot;</span>, y<span class="op">=</span><span class="st">&quot;avg_rank&quot;</span>, fill<span class="op">=</span>demo_col))</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> geom_bar(stat<span class="op">=</span><span class="st">&quot;identity&quot;</span>, position<span class="op">=</span><span class="st">&quot;dodge&quot;</span>)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> labs(</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>            title<span class="op">=</span><span class="st">&quot;Average Film Ranking by Demographic Group&quot;</span>,</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>            subtitle<span class="op">=</span><span class="ss">f&quot;Grouped by </span><span class="sc">{</span>demo_col<span class="sc">}</span><span class="ss"> (lower value = higher rank)&quot;</span>,</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>            x<span class="op">=</span><span class="st">&quot;Film&quot;</span>,</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>            y<span class="op">=</span><span class="st">&quot;Mean Rank&quot;</span>,</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>            fill<span class="op">=</span>demo_col,</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> theme_minimal()</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    ).show()</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Available columns:&quot;</span>, sw_df.columns[:<span class="dv">20</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Available columns: [&#39;respondentid&#39;, &#39;email&#39;, &#39;have_you_seen_any_of_the_6_films_in_the_star_wars_franchise_response&#39;, &#39;do_you_consider_yourself_to_be_a_fan_of_the_star_wars_film_franchise_response&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_i_the_phantom_menace&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_ii_attack_of_the_clones&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_iii_revenge_of_the_sith&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_iv_a_new_hope&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_v_the_empire_strikes_back&#39;, &#39;which_of_the_following_star_wars_films_have_you_seen_please_select_all_that_apply._star_wars:_episode_vi_return_of_the_jedi&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_i_the_phantom_menace&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_ii_attack_of_the_clones&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_iii_revenge_of_the_sith&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_iv_a_new_hope&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_v_the_empire_strikes_back&#39;, &#39;please_rank_the_star_wars_films_in_order_of_preference_with_1_being_your_favorite_film_in_the_franchise_and_6_being_your_least_favorite_film._star_wars:_episode_vi_return_of_the_jedi&#39;, &#39;please_state_whether_you_view_the_following_characters_favorably,_unfavorably,_or_are_unfamiliar_with_him_her._han_solo&#39;, &#39;please_state_whether_you_view_the_following_characters_favorably,_unfavorably,_or_are_unfamiliar_with_him_her._luke_skywalker&#39;, &#39;please_state_whether_you_view_the_following_characters_favorably,_unfavorably,_or_are_unfamiliar_with_him_her._princess_leia_organa&#39;, &#39;please_state_whether_you_view_the_following_characters_favorably,_unfavorably,_or_are_unfamiliar_with_him_her._anakin_skywalker&#39;]</code></pre>
+</div>
+</div>
 
 
 </section>

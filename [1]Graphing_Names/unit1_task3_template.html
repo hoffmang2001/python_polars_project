@@ -4366,7 +4366,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-3" id="toc-question-3">Question 3</a></li>
   </ul>
 </nav>
-<div id="f05bdd94" class="cell" data-execution_count="1">
+<div id="360b32d2" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ssl</span>
@@ -4378,7 +4378,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="a2cb873b" class="cell" data-execution_count="2">
+<div id="b9f94caa" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html</span></span>
@@ -4393,7 +4393,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <ol type="1">
 <li><strong>Make a new column that represents the total number of babies with your name for only those states in which you have lived. (If you have only ever lived in one state, pick at least one other state so you get practice summing across columns). Make a graph displaying that total for your name over time.</strong></li>
 </ol>
-<div id="531bc8b2" class="cell" data-execution_count="3">
+<div id="e8d4b5b1" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Q1</span></span>
@@ -4428,7 +4428,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="9nfBk3"></div>
+          <div id="Zoc9Oy"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4453,7 +4453,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("9nfBk3");
+   const containerDiv = document.getElementById("Zoc9Oy");
    let fig = null;
    
    function renderPlot() {
@@ -4726,7 +4726,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <ol start="2" type="1">
 <li><strong>Let’s look at a name that is special for members of the church: Brigham. For each year, calculate what proportion of babies named Brigham were born in Idaho and Utah? Make a graph displaying the proportion over time.</strong></li>
 </ol>
-<div id="d5b6eaa9" class="cell" data-execution_count="4">
+<div id="d90c2cae" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Q2</span></span>
@@ -4759,7 +4759,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="E98rR8"></div>
+          <div id="kGPZK0"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -4784,7 +4784,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("E98rR8");
+   const containerDiv = document.getElementById("kGPZK0");
    let fig = null;
    
    function renderPlot() {
@@ -5058,7 +5058,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <li><strong>Consider doing some data validation. For the name David, calculate a sum of all 50 states and District of Columbia for each year. Now compare that total to the value in the ‘Total’ column. In which years, if any, do they not agree?</strong></li>
 </ol>
 <p>To validate the dataset for the name David, the data was first filtered to rows where name == “David”. Next, a new column named total_of_all_regions was created using a horizontal sum across all numeric state and District of Columbia columns (excluding year and Total). Finally, the dataframe was filtered to return only rows where total_of_all_regions did not equal Total, selecting year, total_of_all_regions, and Total. Results: The resulting table returns 0 rows (shape: (0, 3)), confirming there are no years where the values disagree. Across every recorded year in the dataset, the sum of all 50 states and D.C. matches the Total column exactly.</p>
-<div id="2aa1cbbb" class="cell" data-execution_count="5">
+<div id="844573b7" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Q3</span></span>

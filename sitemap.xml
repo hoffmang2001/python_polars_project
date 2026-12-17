@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hoffmang2001.github.io/python_polars_project/[5]ML_Prep_And_Regex/project3.html</loc>
-    <lastmod>2026-12-09T23:03:31.661Z</lastmod>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[5]ML_Prep_And_Regex/unit5_task3_template.html</loc>
+    <lastmod>2026-12-14T08:31:13.455Z</lastmod>
   </url>
   <url>
-    <loc>https://hoffmang2001.github.io/python_polars_project/[5]ML_Prep_And_Regex/project1.html</loc>
-    <lastmod>2026-12-09T23:03:31.658Z</lastmod>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[4]Machine_Learning/unit4_task3_template.html</loc>
+    <lastmod>2026-12-14T04:54:48.757Z</lastmod>
   </url>
   <url>
     <loc>https://hoffmang2001.github.io/python_polars_project/[4]Machine_Learning/unit4_task1_template.html</loc>
     <lastmod>2026-12-03T05:15:42.156Z</lastmod>
   </url>
   <url>
-    <loc>https://hoffmang2001.github.io/python_polars_project/[3]Relational_Data_And_Groups/unit3_task2_template.html</loc>
-    <lastmod>2026-11-05T21:10:13.132Z</lastmod>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[3]Relational_Data_And_Groups/unit3_task3_template.html</loc>
+    <lastmod>2026-11-19T02:42:37.228Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[3]Relational_Data_And_Groups/unit3_task1_template.html</loc>
+    <lastmod>2026-10-30T20:22:05.214Z</lastmod>
   </url>
   <url>
     <loc>https://hoffmang2001.github.io/python_polars_project/[2]Data_Wrangling/unit2_task3_template.html</loc>
@@ -25,8 +29,12 @@
     <lastmod>2026-10-26T06:33:44.817Z</lastmod>
   </url>
   <url>
-    <loc>https://hoffmang2001.github.io/python_polars_project/[1]Graphing_Names/unit1_task2_template.html</loc>
-    <lastmod>2026-11-17T20:34:19.570Z</lastmod>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[1]Graphing_Names/unit1_task3_template.html</loc>
+    <lastmod>2026-11-17T21:23:21.709Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[1]Graphing_Names/unit1_task1_template.html</loc>
+    <lastmod>2026-10-03T04:31:30.634Z</lastmod>
   </url>
   <url>
     <loc>https://hoffmang2001.github.io/python_polars_project/story_telling.html</loc>
@@ -57,31 +65,39 @@
     <lastmod>2026-12-13T05:19:06.591Z</lastmod>
   </url>
   <url>
-    <loc>https://hoffmang2001.github.io/python_polars_project/[1]Graphing_Names/unit1_task1_template.html</loc>
-    <lastmod>2026-10-03T04:31:30.634Z</lastmod>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[1]Graphing_Names/unit1_stretch_challenge.html</loc>
+    <lastmod>2026-10-25T03:16:48.560Z</lastmod>
   </url>
   <url>
-    <loc>https://hoffmang2001.github.io/python_polars_project/[1]Graphing_Names/unit1_task3_template.html</loc>
-    <lastmod>2026-11-17T21:23:21.709Z</lastmod>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[1]Graphing_Names/unit1_task2_template.html</loc>
+    <lastmod>2026-11-17T20:34:19.570Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[2]Data_Wrangling/unit2_stretch_challenge.html</loc>
+    <lastmod>2026-12-15T23:26:06.861Z</lastmod>
   </url>
   <url>
     <loc>https://hoffmang2001.github.io/python_polars_project/[2]Data_Wrangling/unit2_task2_template.html</loc>
     <lastmod>2026-10-27T04:02:22.253Z</lastmod>
   </url>
   <url>
-    <loc>https://hoffmang2001.github.io/python_polars_project/[3]Relational_Data_And_Groups/unit3_task1_template.html</loc>
-    <lastmod>2026-10-30T20:22:05.214Z</lastmod>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[3]Relational_Data_And_Groups/unit3_stretch_challenge.html</loc>
+    <lastmod>2026-12-16T23:28:20.821Z</lastmod>
   </url>
   <url>
-    <loc>https://hoffmang2001.github.io/python_polars_project/[3]Relational_Data_And_Groups/unit3_task3_template.html</loc>
-    <lastmod>2026-11-19T02:42:37.228Z</lastmod>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[3]Relational_Data_And_Groups/unit3_task2_template.html</loc>
+    <lastmod>2026-11-05T21:10:13.132Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[4]Machine_Learning/unit4_stretch_challenge.html</loc>
+    <lastmod>2026-12-16T23:35:40.099Z</lastmod>
   </url>
   <url>
     <loc>https://hoffmang2001.github.io/python_polars_project/[4]Machine_Learning/unit4_task2_template.html</loc>
     <lastmod>2026-12-03T07:16:59.958Z</lastmod>
   </url>
   <url>
-    <loc>https://hoffmang2001.github.io/python_polars_project/[5]ML_Prep_And_Regex/project2.html</loc>
-    <lastmod>2026-12-09T23:03:31.659Z</lastmod>
+    <loc>https://hoffmang2001.github.io/python_polars_project/[5]ML_Prep_And_Regex/unit5_stretch_challenge.html</loc>
+    <lastmod>2026-12-16T23:44:11.855Z</lastmod>
   </url>
 </urlset>
