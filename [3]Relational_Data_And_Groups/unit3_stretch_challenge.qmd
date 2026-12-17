@@ -1,0 +1,125 @@
+---
+title: "Client Report - Joins"
+subtitle: "Unit 3 Stretch Challenge"
+author: "Michael Hoffman"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute:
+  warning: false
+---
+
+``` {python}
+import ssl
+import polars as pl
+import numpy as np
+from pathlib import Path
+import sqlite3
+from lets_plot import *
+
+ssl._create_default_https_context = ssl._create_unverified_context
+LetsPlot.setup_html(isolated_frame=True)
+
+db_name = "lahmansbaseballdb.sqlite"
+
+possible_paths = [
+    Path.cwd() / db_name,
+    Path.cwd().parent / db_name,
+    Path.cwd().parent.parent / db_name,
+    *Path.cwd().parent.rglob(db_name),
+]
+
+# Select the first matching file that is not empty
+sqlite_file = next(
+    (p for p in possible_paths if p.is_file() and p.stat().st_size > 1024), None
+)
+
+if sqlite_file is None:
+    raise FileNotFoundError(
+        f"Could not locate a non-empty '{db_name}'. Check file location."
+    )
+
+connection = sqlite3.connect(
+    f"file:{sqlite_file.resolve().as_posix()}?mode=ro", uri=True
+)
+```
+
+## Question 1:
+
+To pull the required data using only SELECT and FROM statements, I loaded the people and batting tables from lahmansbaseballdb.sqlite into Polars DataFrames. In Polars, I grouped batting by playerID, calculated career span (max("yearID") - min("yearID") + 1) as career_length, joined with people on playerID to attach nameFirst and nameLast (renamed to first_name and last_name), sorted descending by career_length, and kept the top 10 players.
+
+``` {python}
+# Q1
+# Q1
+people_df = pl.read_database("SELECT * FROM people", connection, infer_schema_length=None)
+batting_df = pl.read_database("SELECT * FROM batting", connection, infer_schema_length=None)
+
+top_10_careers = (
+    batting_df.group_by("playerID")
+    .agg(
+        (pl.col("yearID").max() - pl.col("yearID").min() + 1).alias("career_length")
+    )
+    .join(
+        people_df.select(["playerID", "nameFirst", "nameLast"]),
+        on="playerID",
+        how="inner",
+    )
+    .rename({"nameFirst": "first_name", "nameLast": "last_name"})
+    .select(["playerID", "first_name", "last_name", "career_length"])
+    .sort("career_length", descending=True)
+    .head(10)
+)
+top_10_careers
+```
+
+## Question 2:
+
+After pulling fielding and salaries with SELECT and FROM queries, I resolved multi-position seasons by sorting fielding by G (games played) descending and keeping the first row per (playerID, yearID) via .unique(subset=["playerID", "yearID"], keep="first"). Counting a player's annual salary toward the position where they played the most games in that year assigns each player-year a single primary role and prevents a single salary from inflating multiple positions at once. I then joined on ["playerID", "yearID"], grouped by POS to compute average_salary, total_players (n_unique("playerID")), and highest_salary, labeled the salary tiers with pl.when(...).then(...).otherwise(...), and sorted descending by average_salary.
+
+```{python}
+# Q2
+fielding_df = pl.read_database("SELECT * FROM fielding", connection, infer_schema_length=None)
+salaries_df = pl.read_database("SELECT * FROM salaries", connection, infer_schema_length=None)
+
+primary_positions = (
+    fielding_df.sort(["playerID", "yearID", "G"], descending=[False, False, True])
+    .unique(subset=["playerID", "yearID"], keep="first")
+    .select(["playerID", "yearID", "POS"])
+)
+
+salary_by_position = (
+    salaries_df.join(primary_positions, on=["playerID", "yearID"], how="inner")
+    .group_by("POS")
+    .agg(
+        pl.col("salary").mean().alias("average_salary"),
+        pl.col("playerID").n_unique().alias("total_players"),
+        pl.col("salary").max().alias("highest_salary"),
+    )
+    .with_columns(
+        pl.when(pl.col("average_salary") > 3_000_000)
+        .then(pl.lit("High Salary"))
+        .when(pl.col("average_salary") >= 2_000_000)
+        .then(pl.lit("Medium Salary"))
+        .otherwise(pl.lit("Low Salary"))
+        .alias("salary_category")
+    )
+    .rename({"POS": "position"})
+    .sort("average_salary", descending=True)
+)
+salary_by_position
+```

@@ -1,0 +1,150 @@
+---
+title: "Client Report - Show me!"
+subtitle: "Unit 4 Task 3"
+author: "Michael Hoffman"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute: 
+  warning: false
+    
+---
+
+```{python}
+import ssl
+import polars as pl
+import numpy as np
+from lets_plot import *
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.inspection import permutation_importance
+from sklearn import metrics
+
+# Bypass SSL certificate verification when fetching CSV data over HTTPS
+ssl._create_default_https_context = ssl._create_unverified_context
+
+LetsPlot.setup_html()
+
+# Load cleaned dwellings dataset from GitHub and separate features (X) from target (y)
+url = "https://github.com/byuidatascience/data4dwellings/raw/master/data-raw/dwellings_ml/dwellings_ml.csv"
+dwellings_df = pl.read_csv(url)
+
+X = dwellings_df.drop(["parcel", "before1980", "yrbuilt"])
+y = dwellings_df["before1980"]
+
+# Split into 80% training and 20% testing subsets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+```
+
+## QUESTION 1
+
+1. __Repeat the classification exercise using 2 different algorithms/models. Explain the differences between the 3 models__ (your original one, and the 2 new ones for this task).
+
+Random Forest Classifier (Original Model): Builds multiple independent decision trees in parallel using random subsets of rows and features, then combines their votes. Averaging many independent trees lowers variance and reduces overfitting compared to a single tree.
+
+Decision Tree Classifier (New Model 1): Splits the dataset sequentially into branches using single feature thresholds until reaching a class prediction. It runs quickly and is easy to interpret, but a single unpruned tree tends to overfit the training data.
+
+Gradient Boosting Classifier (New Model 2): Builds shallow decision trees sequentially, where each new tree targets and corrects the residual errors made by previous trees. Rather than averaging independent trees like Random Forest, it refines predictions step by step.
+
+```{python}
+# Train original Random Forest model and generate test predictions
+rf_model = RandomForestClassifier(random_state=42)
+rf_model.fit(X_train, y_train)
+rf_pred = rf_model.predict(X_test)
+
+# Train Decision Tree model and generate test predictions
+dt_model = DecisionTreeClassifier(random_state=42)
+dt_model.fit(X_train, y_train)
+dt_pred = dt_model.predict(X_test)
+
+# Train Gradient Boosting model and generate test predictions
+gb_model = GradientBoostingClassifier(random_state=42)
+gb_model.fit(X_train, y_train)
+gb_pred = gb_model.predict(X_test)
+
+# Compact 3-row table comparing overall test accuracy
+q1_table = pl.DataFrame({
+    "Model": ["Random Forest", "Decision Tree", "Gradient Boosting"],
+    "Accuracy": [
+        round(metrics.accuracy_score(y_test, rf_pred), 4),
+        round(metrics.accuracy_score(y_test, dt_pred), 4),
+        round(metrics.accuracy_score(y_test, gb_pred), 4),
+    ],
+})
+print(q1_table)
+
+
+```
+
+## QUESTION 2
+
+1. For each model (your original one, and the 2 new ones for this task), display the classification report and the permutation importances for the most important features.  Discuss which model you would recommend to the Client and why.
+
+Most Important Features: Permutation importance shows that livearea, numbaths, and architectural style features (such as arcstyle_ONE-STORY and gartype_Att) cause the largest drop in test accuracy when shuffled, making them the strongest predictors of whether a home was built before 1980.
+
+Model Comparison & Client Recommendation: I recommend the Random Forest Classifier to the client. Across the classification reports, Random Forest achieves the strongest balance of overall accuracy, precision, and recall across both classes (0 and 1), outperforming the single Decision Tree (which overfits individual training rows) while training faster than Gradient Boosting with comparable or better test accuracy.
+
+```{python}
+# Display classification reports for all 3 models
+for name, preds in [
+    ("Random Forest", rf_pred),
+    ("Decision Tree", dt_pred),
+    ("Gradient Boosting", gb_pred),
+]:
+    print(f"=== {name} Classification Report ===")
+    print(metrics.classification_report(y_test, preds))
+
+# Compute permutation importance (top 5 features per model)
+imp_rows = []
+for name, m in [
+    ("Random Forest", rf_model),
+    ("Decision Tree", dt_model),
+    ("Gradient Boosting", gb_model),
+]:
+    perm = permutation_importance(m, X_test, y_test, n_repeats=5, random_state=42)
+    top5 = (
+        pl.DataFrame({
+            "Model": [name] * len(X.columns),
+            "Feature": X.columns,
+            "Importance": [round(float(val), 4) for val in perm.importances_mean],
+        })
+        .sort("Importance", descending=True)
+        .head(5)
+    )
+    imp_rows.append(top5)
+
+q2_importance = pl.concat(imp_rows)
+print(q2_importance)
+
+# Single chart comparing top features across all 3 models
+(
+    ggplot(q2_importance, aes(x="Feature", y="Importance", fill="Model"))
+    + geom_bar(stat="identity", position="dodge")
+    + coord_flip()
+    + labs(
+        title="Top 5 Features by Permutation Importance Across Models",
+        x="Feature",
+        y="Mean Accuracy Decrease",
+    )
+)
+
+
+```

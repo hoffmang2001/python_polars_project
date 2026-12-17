@@ -1,0 +1,160 @@
+---
+title: "Client Report - Regression ML & Joined Dwellings"
+subtitle: "Unit 4 Stretch Challenge"
+author: "Michael Hoffman"
+format:
+  html:
+    self-contained: true
+    page-layout: full
+    title-block-banner: true
+    toc: true
+    toc-depth: 3
+    toc-location: body
+    number-sections: false
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show the code"
+    code-overflow: wrap
+    code-copy: hover
+    code-tools:
+        source: false
+        toggle: true
+        caption: See code
+execute:
+  warning: false
+---
+
+```{python}
+import ssl
+from pathlib import Path
+import polars as pl
+import numpy as np
+from lets_plot import *
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+from sklearn.metrics import accuracy_score, f1_score, root_mean_squared_error, mean_absolute_error, r2_score
+
+ssl._create_default_https_context = ssl._create_unverified_context
+LetsPlot.setup_html(isolated_frame=True)
+
+data_dir = Path("data")
+dwelling_local = data_dir / "dwelling_ml.csv"
+neighborhoods_local = data_dir / "dwellings_neighborhoods_ml.csv"
+
+gh_raw = "raw.githubusercontent.com/byuidatascience/data4dwellings/master/data-raw"
+
+dwelling_src = (
+    str(dwelling_local)
+    if dwelling_local.exists()
+    else f"https://{gh_raw}/dwellings_ml/dwellings_ml.csv"
+)
+neighborhoods_src = (
+    str(neighborhoods_local)
+    if neighborhoods_local.exists()
+    else f"https://{gh_raw}/dwellings_neighborhoods_ml/dwellings_neighborhoods_ml.csv"
+)
+
+dwelling_df = pl.read_csv(dwelling_src)
+neighborhoods_df = pl.read_csv(neighborhoods_src)
+```
+
+## Question 1: Joined Dataset & Recommended Classification Model
+
+Joining `dwellings_neighborhoods_ml.csv` onto `dwelling_ml.csv` on `parcel` combines neighborhood-level features with structural property features so the classifier can use location context alongside home attributes[cite: 20]. Compare the accuracy and F1 scores below against your previous task to see if the added neighborhood data changes your recommendation to the client[cite: 20].
+
+```{python}
+joined_df = dwelling_df.join(neighborhoods_df, on="parcel", how="inner")
+
+# Replace 'before1980' with the exact target column name from your previous task if different
+target_clf = "before1980"
+
+drop_cols = {target_clf, "parcel", "id"}
+feature_cols_clf = []
+for col_name, dtype in zip(joined_df.columns, joined_df.dtypes):
+    if col_name in drop_cols:
+        continue
+    if dtype == pl.Utf8 or dtype == pl.Categorical:
+        joined_df = joined_df.with_columns(
+            pl.col(col_name).cast(pl.Categorical).to_physical().alias(col_name)
+        )
+    feature_cols_clf.append(col_name)
+
+X_clf = joined_df.select(feature_cols_clf).to_numpy()
+y_clf = joined_df.get_column(target_clf).to_numpy()
+
+X_train_c, X_test_c, y_train_c, y_test_c = train_test_split(
+    X_clf, y_clf, test_size=0.2, random_state=42
+)
+
+clf_model = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", HistGradientBoostingClassifier(random_state=42)),
+])
+clf_model.fit(X_train_c, y_train_c)
+y_pred_c = clf_model.predict(X_test_c)
+
+print("Accuracy:", round(accuracy_score(y_test_c, y_pred_c), 4))
+print("F1 (weighted):", round(f1_score(y_test_c, y_pred_c, average="weighted"), 4))
+```
+
+## Question 2: Regression Model Predicting Year Built
+
+Predicting a numeric build year is a regression problem, so **RMSE**, **MAE**, and **$R^2$** fit better than classification metrics—RMSE penalizes large year misses more heavily, MAE shows average error in years, and $R^2$ shows how much variance in build year is captured[cite: 20]. Review the printed metrics and the predicted-vs.-actual scatter plot below to evaluate how well the model performs.
+
+```{python}
+# Replace 'yrbuilt' if your build-year column uses a different name
+target_reg = "yrbuilt"
+
+drop_cols_reg = {target_reg, "parcel", "id"}
+feature_cols_reg = []
+reg_work_df = joined_df.filter(pl.col(target_reg).is_not_null())
+
+for col_name, dtype in zip(reg_work_df.columns, reg_work_df.dtypes):
+    if col_name in drop_cols_reg:
+        continue
+    if dtype == pl.Utf8 or dtype == pl.Categorical:
+        reg_work_df = reg_work_df.with_columns(
+            pl.col(col_name).cast(pl.Categorical).to_physical().alias(col_name)
+        )
+    feature_cols_reg.append(col_name)
+
+X_reg = reg_work_df.select(feature_cols_reg).to_numpy()
+y_reg = reg_work_df.get_column(target_reg).to_numpy()
+
+X_train_r, X_test_r, y_train_r, y_test_r = train_test_split(
+    X_reg, y_reg, test_size=0.2, random_state=42
+)
+
+reg_model = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", HistGradientBoostingRegressor(random_state=42)),
+])
+reg_model.fit(X_train_r, y_train_r)
+y_pred_r = reg_model.predict(X_test_r)
+
+rmse = root_mean_squared_error(y_test_r, y_pred_r)
+mae = mean_absolute_error(y_test_r, y_pred_r)
+r2 = r2_score(y_test_r, y_pred_r)
+
+print(f"RMSE: {rmse:.2f} years")
+print(f"MAE:  {mae:.2f} years")
+print(f"R^2:  {r2:.4f}")
+
+pred_plot_df = pl.DataFrame({
+    "actual_year": y_test_r,
+    "predicted_year": y_pred_r,
+})
+
+(
+    ggplot(pred_plot_df, aes(x="actual_year", y="predicted_year"))
+    + geom_point(alpha=0.5)
+    + geom_abline(slope=1.0, intercept=0.0, linetype="dashed")
+    + labs(
+        title="Predicted vs. Actual Year Built",
+        x="Actual Year Built",
+        y="Predicted Year Built",
+    )
+).show()
+```
