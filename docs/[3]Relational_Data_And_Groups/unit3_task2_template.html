@@ -4359,7 +4359,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-3" id="toc-question-3">Question 3</a></li>
   </ul>
 </nav>
-<div id="20022f22" class="cell" data-execution_count="1">
+<div id="a5fd7a97" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -4406,7 +4406,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <h2 class="anchored" data-anchor-id="question-1">Question 1</h2>
 <p><strong>Write an SQL query that provides playerID, yearID, and batting average for players with at least 1 at bat that year. Sort the table from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.</strong></p>
 <p>With a threshold of at least 1 at-bat, the top 5 records all exhibit a perfect batting average of 1.000 (100%). This reflects extreme sample-size sensitivity, capturing players who went 1-for-1 during a single season stint. Ties at 1.000 are ordered alphabetically by playerID.</p>
-<div id="1fb59244" class="cell" data-execution_count="2">
+<div id="56cad793" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4487,7 +4487,7 @@ white-space: pre-wrap;
 <h2 class="anchored" data-anchor-id="question-2">Question 2</h2>
 <p><strong>Use the same query as above, but only include players with at least 10 at bats that year. Print the top 5 results.</strong></p>
 <p>Increasing the threshold to at least 10 at-bats eliminates single at-bat anomalies while still highlighting short-season peaks and pinch-hitting specialists. The top results include high-efficiency performances such as small-sample seasons where players hit well above standard league averages, ordered from highest average down to lowest.</p>
-<div id="76c5ede1" class="cell" data-execution_count="3">
+<div id="e7345b8b" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4564,7 +4564,7 @@ white-space: pre-wrap;
 <h2 class="anchored" data-anchor-id="question-3">Question 3</h2>
 <p><strong>Now modify the SQL query to calculate the batting average for players over their entire careers (all years combined). Only include players with at least 100 at bats over their entire career, and print the top 5 results.</strong></p>
 <p>Aggregating all seasons across a player’s career with a 100 at-bat minimum stabilizes the metric against single-season flukes. The resulting top 5 table features historically elite career hitters, led by 19th-century star Ross Barnes (barnero01) and Hall of Famer Ty Cobb (cobbty01), reflecting sustained hitting consistency over large sample sizes.</p>
-<div id="1e9b319c" class="cell" data-execution_count="4">
+<div id="84568d3e" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -4771,7 +4771,7 @@ white-space: pre-wrap;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/hoffmang2001\.github\.io\/python_polars_project\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
